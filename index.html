@@ -55,7 +55,7 @@
       --bar-h: 40px;
       --hdr-h: 68px;
       --top-offset: calc(var(--bar-h) + var(--hdr-h));
-      --split: 46%;
+      --split: 68%;
 
       --dark-eco: #06140F;
       --dark-ocean: #03283B;
@@ -1296,7 +1296,7 @@
           <div class="top-ba-fill"></div>
         </div>
         <div class="top-ba-knob" aria-hidden="true">⇆</div>
-        <input class="top-ba-range" id="hero-ba-range" type="range" min="0" max="100" value="46" aria-label="Потяните, чтобы сравнить аквариум До и После чистки" />
+        <input class="top-ba-range" id="hero-ba-range" type="range" min="0" max="100" value="68" aria-label="Потяните, чтобы сравнить аквариум До и После чистки" />
       </div>
 
       <button class="top-ba-label" type="button" onclick="animateHeroSplit(10)">
@@ -1727,7 +1727,7 @@
     const heroRange = document.getElementById('hero-ba-range');
     const heroEl = document.getElementById('hero');
     const heroDragSurface = document.getElementById('hero-drag-surface');
-    let heroSplitVal = 46;
+    let heroSplitVal = 68;
     let heroAnimRaf = null;
 
     function setHeroSplit(pct) {
@@ -1737,6 +1737,7 @@
     }
 
     function animateHeroSplit(target, duration = 620) {
+      if (window.scrollY > 260) window.scrollTo({ top: 0, behavior: 'smooth' });
       if (heroAnimRaf) cancelAnimationFrame(heroAnimRaf);
       const start = heroSplitVal;
       const t0 = performance.now();
@@ -1750,6 +1751,7 @@
     }
 
     heroRange.addEventListener('input', (e) => {
+      if (window.scrollY > 260) window.scrollTo({ top: 0, behavior: 'smooth' });
       if (heroAnimRaf) cancelAnimationFrame(heroAnimRaf);
       setHeroSplit(e.target.value);
     });
@@ -1777,10 +1779,10 @@
     // Subtle welcome sweep on first load so visitor immediately discovers the live Hero cleaner
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTimeout(() => {
-        if (!draggingHero && heroSplitVal === 46) {
-          animateHeroSplit(68, 850);
-          setTimeout(() => { if (!draggingHero) animateHeroSplit(28, 1050); }, 950);
-          setTimeout(() => { if (!draggingHero) animateHeroSplit(48, 850); }, 2100);
+        if (!draggingHero && heroSplitVal === 68) {
+          animateHeroSplit(84, 850);
+          setTimeout(() => { if (!draggingHero) animateHeroSplit(46, 1050); }, 950);
+          setTimeout(() => { if (!draggingHero) animateHeroSplit(68, 850); }, 2100);
         }
       }, 900);
     }
