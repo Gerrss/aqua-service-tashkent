@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aqua Service Ташкент — Профессиональная чистка и обслуживание аквариумов с выездом</title>
+  <meta name="description" content="Выездная чистка и обслуживание аквариумов по всему Ташкенту за 60 минут: сифонка грунта, подмена воды без стресса для рыб, обслуживание и замена фильтров, подбор химии. От 300 000 сум. Расчёт по фото в Telegram за 2 минуты." />
+  <link rel="canonical" href="https://gerrss.github.io/aqua-service-tashkent/" />
+  <meta property="og:title" content="Aqua Service Ташкент — Чистка аквариумов за 60 минут" />
+  <meta property="og:description" content="Из зелёного болота в кристальную воду без стресса для рыб и ни капли на полу. От 300 000 сум. Выезд по всему Ташкенту." />
+  <meta property="og:url" content="https://gerrss.github.io/aqua-service-tashkent/" />
+  <meta property="og:image" content="https://gerrss.github.io/aqua-service-tashkent/img/02-after-front.jpg" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Aqua Service Tashkent",
+    "url": "https://gerrss.github.io/aqua-service-tashkent/",
+    "image": "https://gerrss.github.io/aqua-service-tashkent/img/02-after-front.jpg",
+    "description": "Профессиональная выездная чистка и обслуживание аквариумов в Ташкенте: сифонка грунта, подмена воды, обслуживание и замена фильтров, уход за рыбами и подбор химии.",
+    "telephone": "+998935584645",
+    "areaServed": "Ташкент, Узбекистан",
+    "priceRange": "от 300 000 сум",
+    "openingHours": "Mo-Su 09:00-21:00"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #07131e;
+      --surface: #0d2030;
+      --surface-2: #122a3e;
+      --border: #1d3d56;
+      --text: #eef6fb;
+      --muted: #9ab7cb;
+      --accent: #14b8a6;
+      --accent-2: #38bdf8;
+      --accent-dark: #0f766e;
+      --warn: #fbbf24;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #0f2c42 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 19, 30, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-dot {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: #042129; font-weight: 900; font-size: 16px;
+    }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 99px; padding: 3px;
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 12px;
+      padding: 6px 11px; border-radius: 99px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #032126; }
+    .nav-phone {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 99px; font-weight: 700; font-size: 13px; color: var(--text);
+    }
+    @media (max-width: 600px) { .nav-phone span { display: none; } }
+
+    /* Hero */
+    .hero { padding: 34px 0 42px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 22px 0 32px; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(20, 184, 166, 0.14); border: 1px solid rgba(20, 184, 166, 0.4);
+      color: #5eead4; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 99px; margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 14px; font-size: clamp(28px, 4.3vw, 44px); line-height: 1.12; letter-spacing: -0.025em; }
+    .lead { color: var(--muted); font-size: 16px; margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 20px; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer; border: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #03222a;
+      box-shadow: 0 10px 28px rgba(20, 184, 166, 0.32);
+    }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #b9d4e4; }
+    .trust-strip span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Before/After Slider */
+    .ba-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    }
+    .ba-stage {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden;
+      border-radius: 12px; user-select: none; touch-action: pan-y; cursor: ew-resize;
+      background: #040b12;
+    }
+    .ba-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+    }
+    .ba-before-wrap {
+      position: absolute; inset: 0; overflow: hidden; width: 50%;
+      border-right: 3px solid #ffffff;
+    }
+    .ba-before-wrap img { width: auto; min-width: 100%; }
+    .ba-tag {
+      position: absolute; top: 12px; z-index: 5; font-size: 12px; font-weight: 800;
+      padding: 5px 11px; border-radius: 99px; letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+    }
+    .ba-tag.before { left: 12px; background: rgba(20, 26, 22, 0.8); color: #f8fafc; border: 1px solid rgba(255,255,255,0.28); }
+    .ba-tag.after { right: 12px; background: rgba(10, 125, 115, 0.88); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 42px; height: 42px; border-radius: 50%; background: #ffffff; color: #07202c;
+      display: grid; place-items: center; font-weight: 900; font-size: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.45); pointer-events: none; z-index: 6;
+    }
+    .ba-range {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 8; margin: 0;
+    }
+    .ba-tabs { display: flex; gap: 8px; margin-top: 10px; justify-content: center; flex-wrap: wrap; }
+    .ba-tab {
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .ba-tab.active { background: rgba(20, 184, 166, 0.2); border-color: var(--accent); color: #99f6e4; }
+    .ba-hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    /* Sections */
+    section { padding: 36px 0; }
+    h2 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.02em; }
+    .sec-sub { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 780px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: #f8fafc; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .num {
+      display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+      background: rgba(56, 189, 248, 0.16); color: var(--accent-2); font-weight: 800; font-size: 13px; margin-bottom: 10px;
+    }
+
+    /* Calculator */
+    .calc-box {
+      background: linear-gradient(145deg, #0f273a, #0a1b2a);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      border-radius: 22px; padding: 24px;
+    }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .calc-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    select {
+      width: 100%; padding: 12px; border-radius: 12px; background: var(--bg);
+      color: var(--text); border: 1px solid var(--border); font-size: 14px; font-weight: 600;
+    }
+    .calc-result {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .price-big { font-size: 26px; font-weight: 900; color: #5eead4; }
+    .price-note { font-size: 12px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 86px; color: var(--muted); font-size: 13px;
+    }
+    .sticky-mob {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(7, 19, 30, 0.94); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px; gap: 10px;
+    }
+    .sticky-mob .btn { flex: 1; padding: 12px 10px; font-size: 14px; }
+    @media (max-width: 720px) { .sticky-mob { display: flex; } }
+  </style>
+
+  <!-- Яндекс.Метрика: после создания счётчика замените 0 на ваш реальный ID счётчика -->
+  <script>
+    window.YM_COUNTER_ID = 0; // <-- вставьте ID счётчика Яндекс.Метрики (например, 98765432)
+    function trackGoal(goal) {
+      if (window.YM_COUNTER_ID && typeof ym === 'function') {
+        ym(window.YM_COUNTER_ID, 'reachGoal', goal);
+      }
+    }
+    (function(){
+      if (!window.YM_COUNTER_ID) return;
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+      ym(window.YM_COUNTER_ID, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+    })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="brand-dot">A</div>
+        <div>Aqua Service <span style="color:var(--accent-2);font-weight:600;font-size:13px;">Ташкент</span></div>
+      </div>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Язык">
+          <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+          <button class="lang-btn" id="btn-uz" onclick="setLang('uz')">O'Z</button>
+        </div>
+        <a class="nav-phone" href="tel:+998935584645" onclick="trackGoal('click_phone')">
+          📞 <span>+998 93 558 46 45</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <div class="pill" data-i18n="pill">Выезд по всему Ташкенту · 09:00–21:00 без выходных</div>
+        <h1 data-i18n="h1">Превратим зелёный аквариум в кристально чистый за 60 минут</h1>
+        <p class="lead" data-i18n="lead">
+          Профессиональный мастер-аквариумист Ойбек приезжает со своим оборудованием и химией:
+          чистка стёкол, сифонка грунта, безопасная подмена воды, обслуживание и замена фильтров, уход за рыбами.
+          Без стресса для рыб и ни капли на полу.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="hero-tg" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')" data-i18n="cta_tg">
+            Оценить по фото в Telegram (2 мин)
+          </a>
+          <a class="btn btn-secondary" href="tel:+998935584645" onclick="trackGoal('click_phone')" data-i18n="cta_call">
+            Позвонить: +998 93 558 46 45
+          </a>
+        </div>
+        <div class="trust-strip">
+          <span data-i18n="t1">✓ От 300 000 сум под ключ</span>
+          <span data-i18n="t2">✓ Промывка фильтра без потери бактерий</span>
+          <span data-i18n="t3">✓ Дома, офисы, рестораны и клиники</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE BEFORE / AFTER -->
+      <div class="ba-card">
+        <div class="ba-stage" id="ba-stage">
+          <img id="ba-after" src="img/02-after-front.jpg" alt="Аквариум после чистки Aqua Service Ташкент" />
+          <div class="ba-before-wrap" id="ba-before-wrap">
+            <img id="ba-before" src="img/03-before-front.jpg" alt="Аквариум до чистки" />
+          </div>
+          <span class="ba-tag before" data-i18n="tag_before">ДО</span>
+          <span class="ba-tag after" data-i18n="tag_after">ПОСЛЕ</span>
+          <div class="ba-handle" id="ba-handle">⇆</div>
+          <input class="ba-range" id="ba-range" type="range" min="5" max="95" value="50" aria-label="Сравнение До и После" />
+        </div>
+        <div class="ba-tabs">
+          <button class="ba-tab active" onclick="setAngle(0, this)" data-i18n="ang0">Прямой вид</button>
+          <button class="ba-tab" onclick="setAngle(1, this)" data-i18n="ang1">Ракурс 3/4</button>
+          <button class="ba-tab" onclick="setAngle(2, this)" data-i18n="ang2">Вид сверху</button>
+        </div>
+        <div class="ba-hint" data-i18n="ba_hint">Потяните ползунок влево и вправо, чтобы увидеть разницу за 1 выезд</div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2 data-i18n="sec_srv_h">Что входит в профессиональный выезд</h2>
+      <p class="sec-sub" data-i18n="sec_srv_sub">Вам не нужно ничего покупать и таскать вёдра — мастер привозит сифон, скребки, шланги и нужную аквариумную химию.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="num">01</div>
+          <h3 data-i18n="s1_h">Глубокая чистка стёкол и декора</h3>
+          <p data-i18n="s1_p">Снимаем зелёный и бурый налёт со стёкол, очищаем камни, коряги и декорации без царапин.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3 data-i18n="s2_h">Сифонка (пылесосение) грунта</h3>
+          <p data-i18n="s2_p">Вытягиваем накопившийся ил, остатки корма и органику со дна, возвращая грунту чистый вид.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3 data-i18n="s3_h">Безопасная подмена воды</h3>
+          <p data-i18n="s3_p">Правильная частичная подмена с контролем температуры и кондиционированием — рыбы не получают шок.</p>
+        </div>
+        <div class="card">
+          <div class="num">04</div>
+          <h3 data-i18n="s4_h">Фильтры и аэрация</h3>
+          <p data-i18n="s4_p">Промываем губки строго в аквариумной воде (сохраняя полезные бактерии), меняем наполнители, чистим ротор и шланги.</p>
+        </div>
+        <div class="card">
+          <div class="num">05</div>
+          <h3 data-i18n="s5_h">Уход за рыбами и химия воды</h3>
+          <p data-i18n="s5_p">Оцениваем состояние рыб, подбираем кондиционеры, стартовые бактерии и препараты от мути и водорослей.</p>
+        </div>
+        <div class="card">
+          <div class="num">06</div>
+          <h3 data-i18n="s6_h">Разово и на абонементе (B2B)</h3>
+          <p data-i18n="s6_p">Работаем с квартирами, домами, офисами, ресторанами и клиниками. Плановые визиты 1–4 раза в месяц.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK CALCULATOR -->
+    <section id="calc">
+      <div class="calc-box">
+        <h2 data-i18n="calc_h">Узнайте ориентир цены за 10 секунд</h2>
+        <p class="sec-sub" data-i18n="calc_sub">Выберите параметры — и сразу отправьте заявку Ойбеку в Telegram с фото аквариума для точного расчёта.</p>
+        <div class="calc-grid">
+          <div>
+            <label for="c-vol" data-i18n="lbl_vol">Объём аквариума</label>
+            <select id="c-vol" onchange="updateCalc()">
+              <option value="300000" data-label="до 100 л">до 100 литров</option>
+              <option value="350000" data-label="100–250 л" selected>100 – 250 литров</option>
+              <option value="450000" data-label="250–500 л">250 – 500 литров</option>
+              <option value="600000" data-label="500+ л / офис">500+ литров / ресторан / офис</option>
+            </select>
+          </div>
+          <div>
+            <label for="c-state" data-i18n="lbl_state">Состояние воды</label>
+            <select id="c-state" onchange="updateCalc()">
+              <option value="0" data-label="плановая чистка">Плановая чистка (лёгкий налёт)</option>
+              <option value="50000" data-label="мутная/зелёная вода" selected>Мутная / зелёная вода и налёт</option>
+              <option value="100000" data-label="сильно запущен / спасение">Сильно запущен / запах / болеют рыбы</option>
+            </select>
+          </div>
+          <div>
+            <label for="c-type" data-i18n="lbl_type">Формат обслуживания</label>
+            <select id="c-type" onchange="updateCalc()">
+              <option value="1" data-label="разовый выезд">Разовый выезд</option>
+              <option value="0.85" data-label="регулярно (2-4 раза/мес)">Регулярно (абонемент, выгоднее −15%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div>
+            <div class="price-big" id="calc-price">от 400 000 сум</div>
+            <div class="price-note" data-i18n="calc_note">Точную цену мастер Ойбек подтвердит за 2 минуты по фото в Telegram</div>
+          </div>
+          <a class="btn btn-primary" id="calc-tg-btn" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('calc_telegram')" data-i18n="calc_btn">
+            Отправить расчёт и фото в Telegram →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section>
+      <h2 data-i18n="why_h">Почему нам доверяют дорогие аквариумы в Ташкенте</h2>
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <h3 data-i18n="w1_h">Рыбы останутся живы и активны</h3>
+          <p data-i18n="w1_p">Не делаем опасную «полную замену воды из-под крана». Сохраняем биобаланс, выравниваем температуру и подбираем правильную химию.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="w2_h">Идеальная чистота вокруг аквариума</h3>
+          <p data-i18n="w2_p">Работаем аккуратно со своими шлангами и ковриками — ламинат, паркет и мебель остаются абсолютно сухими.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+      <div>
+        <strong style="color:var(--text);">Aqua Service Tashkent</strong> · Мастер Ойбек · Выезд по всему Ташкенту ежедневно 09:00–21:00
+      </div>
+      <div>
+        <a href="tel:+998935584645" onclick="trackGoal('click_phone')" style="color:#5eead4;font-weight:700;">+998 93 558 46 45</a> ·
+        <a href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')" style="color:var(--accent-2);font-weight:700;">Telegram</a> ·
+        <a href="https://yandex.ru/profile/44565822619" target="_blank" rel="noopener" style="color:var(--muted);">Яндекс Карты</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky bar -->
+  <div class="sticky-mob">
+    <a class="btn btn-secondary" href="tel:+998935584645" onclick="trackGoal('click_phone')" data-i18n="mob_call">📞 Позвонить</a>
+    <a class="btn btn-primary" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')" data-i18n="mob_tg">✈ Фото в Telegram</a>
+  </div>
+
+  <script>
+    const ANGLES = [
+      { before: 'img/03-before-front.jpg', after: 'img/02-after-front.jpg' },
+      { before: 'img/05-before-angle.jpg', after: 'img/04-after-angle.jpg' },
+      { before: 'img/07-before-top.jpg',   after: 'img/06-after-top.jpg' }
+    ];
+
+    const stage = document.getElementById('ba-stage');
+    const beforeWrap = document.getElementById('ba-before-wrap');
+    const beforeImg = document.getElementById('ba-before');
+    const afterImg = document.getElementById('ba-after');
+    const handle = document.getElementById('ba-handle');
+    const range = document.getElementById('ba-range');
+
+    function syncBeforeWidth() {
+      beforeImg.style.width = stage.clientWidth + 'px';
+      beforeImg.style.height = stage.clientHeight + 'px';
+    }
+    function applySlider(val) {
+      beforeWrap.style.width = val + '%';
+      handle.style.left = val + '%';
+    }
+    range.addEventListener('input', e => applySlider(e.target.value));
+    window.addEventListener('resize', syncBeforeWidth);
+    syncBeforeWidth();
+    applySlider(50);
+
+    function setAngle(idx, btn) {
+      beforeImg.src = ANGLES[idx].before;
+      afterImg.src = ANGLES[idx].after;
+      document.querySelectorAll('.ba-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applySlider(50);
+      range.value = 50;
+    }
+
+    // Сохраняем UTM-метку из URL (чтобы знать канал: instagram, 2gis, yandex, qr)
+    const params = new URLSearchParams(location.search);
+    const utmSource = params.get('utm_source') || 'site';
+
+    function updateCalc() {
+      const volEl = document.getElementById('c-vol');
+      const stateEl = document.getElementById('c-state');
+      const typeEl = document.getElementById('c-type');
+      const raw = (Number(volEl.value) + Number(stateEl.value)) * Number(typeEl.value);
+      const rounded = Math.max(300000, Math.round(raw / 10000) * 10000);
+      const fmt = rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      const lang = document.documentElement.lang;
+      document.getElementById('calc-price').textContent = (lang === 'uz' ? `${fmt} so'mdan` : `от ${fmt} сум`);
+      const volLbl = volEl.options[volEl.selectedIndex].dataset.label;
+      const stLbl = stateEl.options[stateEl.selectedIndex].dataset.label;
+      const tpLbl = typeEl.options[typeEl.selectedIndex].dataset.label;
+      const msg = encodeURIComponent(
+        `Здравствуйте, Ойбек! Нужна чистка аквариума (${volLbl}, ${stLbl}, ${tpLbl}). Источник: ${utmSource}. Сейчас пришлю фото аквариума:`
+      );
+      document.getElementById('calc-tg-btn').href = `https://t.me/+998935584645?text=${msg}`;
+    }
+
+    const DICT = {
+      ru: {
+        pill: "Выезд по всему Ташкенту · 09:00–21:00 без выходных",
+        h1: "Превратим зелёный аквариум в кристально чистый за 60 минут",
+        lead: "Профессиональный мастер-аквариумист Ойбек приезжает со своим оборудованием и химией: чистка стёкол, сифонка грунта, безопасная подмена воды, обслуживание и замена фильтров, уход за рыбами. Без стресса для рыб и ни капли на полу.",
+        cta_tg: "Оценить по фото в Telegram (2 мин)",
+        cta_call: "Позвонить: +998 93 558 46 45",
+        t1: "✓ От 300 000 сум под ключ",
+        t2: "✓ Промывка фильтра без потери бактерий",
+        t3: "✓ Дома, офисы, рестораны и клиники",
+        tag_before: "ДО", tag_after: "ПОСЛЕ",
+        ang0: "Прямой вид", ang1: "Ракурс 3/4", ang2: "Вид сверху",
+        ba_hint: "Потяните ползунок влево и вправо, чтобы увидеть разницу за 1 выезд",
+        sec_srv_h: "Что входит в профессиональный выезд",
+        sec_srv_sub: "Вам не нужно ничего покупать и таскать вёдра — мастер привозит сифон, скребки, шланги и нужную аквариумную химию.",
+        s1_h: "Глубокая чистка стёкол и декора", s1_p: "Снимаем зелёный и бурый налёт со стёкол, очищаем камни, коряги и декорации без царапин.",
+        s2_h: "Сифонка (пылесосение) грунта", s2_p: "Вытягиваем накопившийся ил, остатки корма и органику со дна, возвращая грунту чистый вид.",
+        s3_h: "Безопасная подмена воды", s3_p: "Правильная частичная подмена с контролем температуры и кондиционированием — рыбы не получают шок.",
+        s4_h: "Фильтры и аэрация", s4_p: "Промываем губки строго в аквариумной воде (сохраняя полезные бактерии), меняем наполнители, чистим ротор и шланги.",
+        s5_h: "Уход за рыбами и химия воды", s5_p: "Оцениваем состояние рыб, подбираем кондиционеры, стартовые бактерии и препараты от мути и водорослей.",
+        s6_h: "Разово и на абонементе (B2B)", s6_p: "Работаем с квартирами, домами, офисами, ресторанами и клиниками. Плановые визиты 1–4 раза в месяц.",
+        calc_h: "Узнайте ориентир цены за 10 секунд",
+        calc_sub: "Выберите параметры — и сразу отправьте заявку Ойбеку в Telegram с фото аквариума для точного расчёта.",
+        lbl_vol: "Объём аквариума", lbl_state: "Состояние воды", lbl_type: "Формат обслуживания",
+        calc_note: "Точную цену мастер Ойбек подтвердит за 2 минуты по фото в Telegram",
+        calc_btn: "Отправить расчёт и фото в Telegram →",
+        why_h: "Почему нам доверяют дорогие аквариумы в Ташкенте",
+        w1_h: "Рыбы останутся живы и активны", w1_p: "Не делаем опасную «полную замену воды из-под крана». Сохраняем биобаланс, выравниваем температуру и подбираем правильную химию.",
+        w2_h: "Идеальная чистота вокруг аквариума", w2_p: "Работаем аккуратно со своими шлангами и ковриками — ламинат, паркет и мебель остаются абсолютно сухими.",
+        mob_call: "📞 Позвонить", mob_tg: "✈ Фото в Telegram"
+      },
+      uz: {
+        pill: "Toshkent bo'ylab borib xizmat · Har kuni 09:00–21:00",
+        h1: "Loyqa akvariumni 60 daqiqada kristalldek tiniq qilib beramiz",
+        lead: "Professional akvarium ustasi Oybek barcha asbob-uskuna va xavfsiz kimyoviy vositalari bilan keladi: oyna tozalash, grunt sifonka, suv almashtirish, filtr tozalash va almashtirish, baliqlar parvarishi. Baliqlarga stresssiz va pol quruq qoladi.",
+        cta_tg: "Telegramda rasm orqali narx bilish (2 daq)",
+        cta_call: "Qo'ng'iroq: +998 93 558 46 45",
+        t1: "✓ 300 000 so'mdan to'liq xizmat",
+        t2: "✓ Filtrni foydali bakteriyalarni saqlab yuvish",
+        t3: "✓ Uy, ofis, restoran va klinikalar",
+        tag_before: "OLDIN", tag_after: "KEYIN",
+        ang0: "Old ko'rinish", ang1: "Yon rakurs", ang2: "Yuqoridan",
+        ba_hint: "1 marta tozalash natijasini ko'rish uchun chiziqni chapga-o'ngga suring",
+        sec_srv_h: "Professional tozalashga nimalar kiradi",
+        sec_srv_sub: "Hech narsa sotib olishingiz shart emas — usta sifon, shlang va kerakli vositalarni o'zi bilan olib keladi.",
+        s1_h: "Oyna va dekorlarni chuqur tozalash", s1_p: "Oynadagi yashil qatlam, tosh va dekorlardagi kirlarni qirmasdan tozalaymiz.",
+        s2_h: "Gruntni sifonka (changyutkich) qilish", s2_p: "Tubdagi chiqindi, ozuqa qoldiqlari va loyqani to'liq tortib olamiz.",
+        s3_h: "Xavfsiz suv almashtirish", s3_p: "Haroratni nazorat qilib, maxsus konditsioner bilan qisman suv almashtiramiz — baliqlar zarar ko'rmaydi.",
+        s4_h: "Filtr va aeratsiya xizmati", s4_p: "Filtr gubkalarini foydali mikroflorani saqlab yuvamiz, to'ldiruvchilarni almashtiramiz.",
+        s5_h: "Baliqlar parvarishi va suv kimyosi", s5_p: "Baliqlar holatini tekshiramiz, kerakli bakteriya va vositalarni tanlab beramiz.",
+        s6_h: "Bir martalik va oylik xizmat (B2B)", s6_p: "Xonadonlar, ofislar, restoran va klinikalar uchun oyiga 1–4 marta rejali xizmat.",
+        calc_h: "10 soniyada taxminiy narxni biling",
+        calc_sub: "Parametrlarni tanlang va aniq hisob uchun akvarium rasmini Oybekning Telegramiga yuboring.",
+        lbl_vol: "Akvarium hajmi", lbl_state: "Suv holati", lbl_type: "Xizmat turi",
+        calc_note: "Aniq narxni usta Oybek Telegramdagi rasm orqali 2 daqiqada aytadi",
+        calc_btn: "Hisob va rasmni Telegramga yuborish →",
+        why_h: "Nega Toshkentda qimmat akvariumlarni bizga ishonishadi",
+        w1_h: "Baliqlar sog'lom va faol qoladi", w1_p: "Biobalansni buzmasdan, harorat va suv tarkibini nazorat qilib ishlaymiz.",
+        w2_h: "Atrof mutlaqo toza va quruq qoladi", w2_p: "O'z shlang va gilamchamiz bilan ehtiyotkor ishlaymiz — pol va mebelga tomchi tushmaydi.",
+        mob_call: "📞 Qo'ng'iroq", mob_tg: "✈ Telegramga rasm"
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+      document.getElementById('btn-uz').classList.toggle('active', lang === 'uz');
+      const t = DICT[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (t[k]) el.textContent = t[k];
+      });
+      updateCalc();
+    }
+
+    updateCalc();
+  </script>
+</body>
+</html>
