@@ -1,25 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <radialGradient id="bg" cx="35%" cy="22%" r="80%">
-      <stop offset="0%" stop-color="#074B45"/>
-      <stop offset="55%" stop-color="#042E3D"/>
+    <radialGradient id="bg" cx="35%" cy="22%" r="82%">
+      <stop offset="0%" stop-color="#08423B"/>
+      <stop offset="56%" stop-color="#03283B"/>
       <stop offset="100%" stop-color="#06140F"/>
     </radialGradient>
-    <linearGradient id="ring" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ring" x1="6" y1="32" x2="58" y2="32" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#22C55E"/>
-      <stop offset="48%" stop-color="#00C4A7"/>
-      <stop offset="100%" stop-color="#38D2F2"/>
-    </linearGradient>
-    <linearGradient id="drop" x1="18" y1="52" x2="46" y2="12" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#22C55E"/>
-      <stop offset="48%" stop-color="#00C4A7"/>
+      <stop offset="46%" stop-color="#10B981"/>
+      <stop offset="56%" stop-color="#00B2E0"/>
       <stop offset="100%" stop-color="#7FDCF5"/>
     </linearGradient>
+    <linearGradient id="plantBg" x1="16" y1="54" x2="32" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C6B38"/>
+      <stop offset="52%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+    <linearGradient id="waterBg" x1="32" y1="54" x2="48" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00779C"/>
+      <stop offset="52%" stop-color="#00B2E0"/>
+      <stop offset="100%" stop-color="#7FDCF5"/>
+    </linearGradient>
+    <clipPath id="dropClip">
+      <path d="M32 10.5 C22.8 21.4, 17.5 29.2, 17.5 35.6 a14.5 14.5 0 0 0 29 0 C46.5 29.2, 41.2 21.4, 32 10.5 Z"/>
+    </clipPath>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <circle cx="32" cy="32" r="26" stroke="url(#ring)" stroke-width="2.4" stroke-opacity="0.95"/>
-  <g transform="translate(12, 11) scale(1.25)">
-    <path d="M16 4 C10 11, 7 16, 7 20 a9 9 0 0 0 18 0 C25 16, 22 11, 16 4 Z" fill="url(#drop)" stroke="#E6FFF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M12 21 c1.5-2.5 3.5-4.5 6-6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="26.5" stroke="url(#ring)" stroke-width="2.5"/>
+  <g clip-path="url(#dropClip)">
+    <path d="M32 8 C28.2 20, 35.5 30.5, 31 52 L14 52 L14 8 Z" fill="url(#plantBg)"/>
+    <path d="M27.8 50.5 C26.8 40.8, 26.4 30.6, 29.9 19.6" stroke="#BBF7D0" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M27.2 43.2 C21.1 42, 18.2 38, 18.8 33 C23.4 34.2, 26.4 37.6, 27.2 43.2 Z" fill="#86EFAC"/>
+    <path d="M27.4 33.8 C22 31.4, 20.1 27, 21.6 22.4 C25.7 24.3, 27.7 28.5, 27.4 33.8 Z" fill="#BBF7D0"/>
+    <path d="M28.9 24.4 C25.8 21.9, 25.5 18.2, 27.7 15 C30.1 17.7, 30.4 21.2, 28.9 24.4 Z" fill="#DCFCE7"/>
+    <path d="M32 8 C28.2 20, 35.5 30.5, 31 52 L50 52 L50 8 Z" fill="url(#waterBg)"/>
+    <path d="M31.1 37 C35.5 34.6, 40.2 39.4, 47.4 35.8 L47.4 52.5 L30.6 52.5 Z" fill="#00668D" fill-opacity="0.5"/>
+    <path d="M31.4 37 C35.5 34.6, 40.2 39.4, 47 36" stroke="#CFF5FF" stroke-width="1.9" stroke-linecap="round" stroke-opacity="0.92"/>
+    <path d="M38 20.8 C40.9 24.4, 42.4 27.8, 42 31.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.94"/>
+    <circle cx="36.8" cy="28.7" r="1.8" fill="#FFFFFF" fill-opacity="0.94"/>
+    <circle cx="35.8" cy="43.5" r="1.7" fill="#E0F7FF" fill-opacity="0.92"/>
+    <circle cx="41" cy="41.7" r="1.25" fill="#FFFFFF" fill-opacity="0.82"/>
+    <path d="M32 10.5 C28.2 20.8, 35.5 30.8, 31 50.8" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.8"/>
   </g>
+  <path d="M32 10.5 C22.8 21.4, 17.5 29.2, 17.5 35.6 a14.5 14.5 0 0 0 29 0 C46.5 29.2, 41.2 21.4, 32 10.5 Z" stroke="#E6FFF8" stroke-width="1.6" stroke-linejoin="round"/>
 </svg>
