@@ -110,16 +110,17 @@
       user-select: none;
     }
     .top-ba-inner {
+      position: relative;
       width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
+      height: 100%;
+      display: flex;
       align-items: center;
-      gap: 14px;
     }
     .top-ba-label {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 7;
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -127,16 +128,18 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      background: transparent;
-      border: 0;
-      color: rgba(231, 245, 249, 0.78);
+      background: rgba(6, 20, 15, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(231, 245, 249, 0.88);
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 4px 10px;
       border-radius: 99px;
-      transition: color 0.2s, background 0.2s;
+      transition: color 0.2s, background 0.2s, border-color 0.2s;
       white-space: nowrap;
     }
-    .top-ba-label:hover { color: #FFFFFF; background: rgba(255,255,255,0.08); }
+    .top-ba-label.is-left { left: 14px; }
+    .top-ba-label.is-right { right: 14px; }
+    .top-ba-label:hover { color: #FFFFFF; background: rgba(0, 119, 156, 0.45); border-color: rgba(127, 220, 245, 0.45); }
     .top-ba-dot {
       width: 7px; height: 7px; border-radius: 50%;
     }
@@ -145,7 +148,8 @@
 
     .top-ba-rail-wrap {
       position: relative;
-      height: 24px;
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
     }
@@ -153,7 +157,6 @@
       position: relative;
       width: 100%;
       height: 5px;
-      border-radius: 99px;
       background: rgba(255,255,255,0.16);
       overflow: hidden;
     }
@@ -162,13 +165,13 @@
       left: 0; top: 0; bottom: 0;
       width: var(--split);
       background: linear-gradient(90deg, #748C3E 0%, #B7C75C 55%, var(--cyan) 100%);
-      border-radius: 99px;
     }
     .top-ba-knob {
       position: absolute;
       top: 50%;
       left: var(--split);
       transform: translate(-50%, -50%);
+      z-index: 6;
       width: 30px;
       height: 22px;
       border-radius: 99px;
@@ -180,12 +183,12 @@
       place-items: center;
       box-shadow: 0 0 0 3px rgba(0, 178, 224, 0.35), 0 4px 12px rgba(0,0,0,0.4);
       pointer-events: none;
-      transition: box-shadow 0.2s;
     }
     .top-ba-range {
       position: absolute;
-      inset: -6px 0;
+      inset: 0;
       width: 100%;
+      height: 100%;
       opacity: 0;
       cursor: ew-resize;
       margin: 0;
@@ -198,9 +201,10 @@
       letter-spacing: 0.02em;
     }
     @media (max-width: 680px) {
-      .top-ba-inner { padding: 0 12px; gap: 8px; }
       .top-ba-hint-txt { display: none; }
-      .top-ba-label { font-size: 10px; padding: 3px 5px; letter-spacing: 0.08em; }
+      .top-ba-label { font-size: 10px; padding: 3px 8px; letter-spacing: 0.08em; }
+      .top-ba-label.is-left { left: 8px; }
+      .top-ba-label.is-right { right: 8px; }
     }
 
     /* ============================================================
@@ -346,16 +350,23 @@
       background-size: cover;
       background-position: right center;
       animation: heroZoom 22s ease-in-out infinite alternate;
-      will-change: transform, clip-path;
+      will-change: transform;
     }
     .hero-layer-after {
       background-image: url('img/v2/hero-after.webp');
       z-index: 1;
     }
-    .hero-layer-before {
-      background-image: url('img/v2/hero-before.webp');
+    /* Non-transformed 100% wrapper so clip-path aligns 0.00px with .hero-beam */
+    .hero-before-clip {
+      position: absolute;
+      inset: 0;
       z-index: 2;
       clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      pointer-events: none;
+      will-change: clip-path;
+    }
+    .hero-layer-before {
+      background-image: url('img/v2/hero-before.webp');
     }
     .hero-vignette {
       position: absolute;
@@ -382,19 +393,19 @@
     .hero-beam::after {
       content: '⇆';
       position: absolute;
-      top: 50%;
+      top: 34px;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--teal-dark);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 0 6px rgba(0, 178, 224, 0.22), 0 8px 24px rgba(0,0,0,0.45);
+      box-shadow: 0 0 0 5px rgba(0, 178, 224, 0.24), 0 6px 20px rgba(0,0,0,0.45);
     }
     /* Direct drag overlay on right/open area of Hero */
     .hero-drag-surface {
@@ -433,7 +444,7 @@
       position: relative;
       z-index: 6;
       width: 100%;
-      padding: clamp(44px, 6vw, 84px) 0 clamp(68px, 7vw, 100px);
+      padding: clamp(82px, 8.5vw, 114px) 0 clamp(68px, 7vw, 100px);
       pointer-events: none;
     }
     .hero-box {
@@ -538,7 +549,7 @@
       .hero-vignette {
         background: linear-gradient(180deg, rgba(6,20,15,0.82) 0%, rgba(6,20,15,0.52) 55%, rgba(6,20,15,0.72) 100%);
       }
-      .hero-beam::after { width: 32px; height: 32px; font-size: 13px; top: 82%; }
+      .hero-beam::after { width: 32px; height: 32px; font-size: 13px; top: 28px; }
       .hero-badges { right: 14px; bottom: 14px; }
       .hero-scroll-cue { display: none; }
     }
@@ -1285,7 +1296,7 @@
   <!-- 0. TOP INTERACTIVE BEFORE / AFTER BAR ABOVE HEADER -->
   <div class="top-ba-bar" role="region" aria-label="Сравнение фона аквариума До и После">
     <div class="top-ba-inner">
-      <button class="top-ba-label" type="button" onclick="animateHeroSplit(84)">
+      <button class="top-ba-label is-left" type="button" onclick="animateHeroSplit(84)">
         <span class="top-ba-dot before"></span>
         <span data-i18n="bar_before">ДО</span>
         <span class="top-ba-hint-txt" data-i18n="bar_before_h">· мутная вода</span>
@@ -1299,7 +1310,7 @@
         <input class="top-ba-range" id="hero-ba-range" type="range" min="0" max="100" value="68" aria-label="Потяните, чтобы сравнить аквариум До и После чистки" />
       </div>
 
-      <button class="top-ba-label" type="button" onclick="animateHeroSplit(10)">
+      <button class="top-ba-label is-right" type="button" onclick="animateHeroSplit(10)">
         <span class="top-ba-hint-txt" data-i18n="bar_after_h">кристалл ·</span>
         <span data-i18n="bar_after">ПОСЛЕ</span>
         <span class="top-ba-dot after"></span>
@@ -1345,7 +1356,9 @@
   <section class="hero" id="hero">
     <div class="hero-bg-stage" aria-hidden="true">
       <div class="hero-layer hero-layer-after"></div>
-      <div class="hero-layer hero-layer-before"></div>
+      <div class="hero-before-clip">
+        <div class="hero-layer hero-layer-before"></div>
+      </div>
     </div>
     <div class="hero-vignette" aria-hidden="true"></div>
     <div class="hero-beam" aria-hidden="true"></div>
