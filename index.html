@@ -275,7 +275,9 @@
       z-index: 4;
       pointer-events: none;
       transform: translateX(-1px);
+      transition: opacity 0.32s ease;
     }
+    .hero-beam.is-parked { opacity: 0; }
     .hero-beam::after {
       content: '⇆';
       position: absolute;
@@ -1246,8 +1248,8 @@
     </div>
 
     <div class="hero-badges">
-      <button class="hero-badge-btn before" type="button" onclick="animateHeroSplit(84)" data-i18n="badge_before">До чистки</button>
-      <button class="hero-badge-btn after" type="button" onclick="animateHeroSplit(10)" data-i18n="badge_after">После 60 мин</button>
+      <button class="hero-badge-btn before" type="button" onclick="animateHeroSplit(100, 900, true)" data-i18n="badge_before">До чистки</button>
+      <button class="hero-badge-btn after" type="button" onclick="animateHeroSplit(0, 900, true)" data-i18n="badge_after">После 60 мин</button>
     </div>
     <a class="hero-scroll-cue" href="#story" aria-label="Листать вниз">⌄</a>
   </section>
@@ -1599,23 +1601,35 @@
        1. FULL-SCREEN HERO BEFORE/AFTER ENGINE
        ============================================================ */
     const heroEl = document.getElementById('hero');
+    const heroBeamEl = heroEl.querySelector('.hero-beam');
     const heroDragSurface = document.getElementById('hero-drag-surface');
     let heroSplitVal = 52;
     let heroAnimRaf = null;
+    let heroUserInteracted = false;
+    const heroIntroTimers = [];
+
+    function cancelHeroIntro() {
+      heroUserInteracted = true;
+      while (heroIntroTimers.length) clearTimeout(heroIntroTimers.pop());
+    }
 
     function setHeroSplit(pct) {
       heroSplitVal = Math.max(0, Math.min(100, Number(pct)));
       document.documentElement.style.setProperty('--split', heroSplitVal.toFixed(2) + '%');
+      if (heroBeamEl) {
+        heroBeamEl.classList.toggle('is-parked', heroSplitVal <= 0.3 || heroSplitVal >= 99.7);
+      }
     }
 
-    function animateHeroSplit(target, duration = 620) {
+    function animateHeroSplit(target, duration = 720, fromUser = false) {
+      if (fromUser) cancelHeroIntro();
       if (window.scrollY > 260) window.scrollTo({ top: 0, behavior: 'smooth' });
       if (heroAnimRaf) cancelAnimationFrame(heroAnimRaf);
       const start = heroSplitVal;
       const t0 = performance.now();
       function frame(now) {
         const p = Math.min(1, (now - t0) / duration);
-        const ease = 1 - Math.pow(1 - p, 3);
+        const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         setHeroSplit(start + (target - start) * ease);
         if (p < 1) heroAnimRaf = requestAnimationFrame(frame);
       }
@@ -1630,6 +1644,7 @@
       setHeroSplit(pct);
     }
     heroDragSurface.addEventListener('pointerdown', (e) => {
+      cancelHeroIntro();
       if (heroAnimRaf) cancelAnimationFrame(heroAnimRaf);
       draggingHero = true;
       heroDragSurface.setPointerCapture(e.pointerId);
@@ -1642,15 +1657,17 @@
     heroDragSurface.addEventListener('pointerup', () => { draggingHero = false; });
     heroDragSurface.addEventListener('pointercancel', () => { draggingHero = false; });
 
-    // Subtle welcome sweep on first load so visitor immediately discovers the live Hero cleaner
+    // Full-sweep preview on first load: hold 800ms -> sweep right to 100% (dirty) -> hold 800ms -> sweep left to 0% (100% clean)
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTimeout(() => {
-        if (!draggingHero && heroSplitVal === 52) {
-          animateHeroSplit(70, 850);
-          setTimeout(() => { if (!draggingHero) animateHeroSplit(34, 1050); }, 950);
-          setTimeout(() => { if (!draggingHero) animateHeroSplit(52, 850); }, 2100);
-        }
-      }, 900);
+      const holdMs = 800;
+      const toRightMs = 1150;
+      const toLeftMs = 1650;
+      heroIntroTimers.push(setTimeout(() => {
+        if (!heroUserInteracted) animateHeroSplit(100, toRightMs);
+      }, holdMs));
+      heroIntroTimers.push(setTimeout(() => {
+        if (!heroUserInteracted) animateHeroSplit(0, toLeftMs);
+      }, holdMs + toRightMs + holdMs));
     }
 
     /* ============================================================
