@@ -10,7 +10,7 @@
   <meta property="og:title" content="Aqua Service Ташкент — Вернём живую чистоту вашему аквариуму" />
   <meta property="og:description" content="Профессиональная чистка и обслуживание аквариумов за 60 минут без стресса для рыб и ни капли на полу. От 300 000 сум." />
   <meta property="og:url" content="https://aqua-service.uz/" />
-  <meta property="og:image" content="https://gerrss.github.io/aqua-service-tashkent/img/v2/hero-after.webp" />
+  <meta property="og:image" content="https://aqua-service.uz/img/v2/hero-after.webp" />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,7 +23,7 @@
     "@type": "LocalBusiness",
     "name": "Aqua Service Tashkent",
     "url": "https://aqua-service.uz/",
-    "image": "https://gerrss.github.io/aqua-service-tashkent/img/v2/hero-after.webp",
+    "image": "https://aqua-service.uz/img/v2/hero-after.webp",
     "description": "Профессиональная выездная чистка, спасение и регулярное обслуживание аквариумов в Ташкенте: сифонка грунта, подмена воды, фильтры и подбор химии.",
     "telephone": "+998935584645",
     "areaServed": "Ташкент, Узбекистан",
@@ -52,9 +52,8 @@
 
   <style>
     :root {
-      --bar-h: 40px;
       --hdr-h: 68px;
-      --top-offset: calc(var(--bar-h) + var(--hdr-h));
+      --top-offset: var(--hdr-h);
       --split: 52%;
 
       --dark-eco: #06140F;
@@ -95,124 +94,11 @@
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
     /* ============================================================
-       0. TOP BEFORE / AFTER SLIDER BAR (ABOVE HEADER)
-       ============================================================ */
-    .top-ba-bar {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      height: var(--bar-h);
-      background: linear-gradient(90deg, #091B14 0%, #06140F 50%, #042230 100%);
-      border-bottom: 1px solid rgba(0, 178, 224, 0.35);
-      color: #E7F5F9;
-      display: flex;
-      align-items: center;
-      user-select: none;
-    }
-    .top-ba-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-    }
-    .top-ba-label {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 7;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: rgba(6, 20, 15, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(231, 245, 249, 0.88);
-      cursor: pointer;
-      padding: 4px 10px;
-      border-radius: 99px;
-      transition: color 0.2s, background 0.2s, border-color 0.2s;
-      white-space: nowrap;
-    }
-    .top-ba-label.is-left { left: 14px; }
-    .top-ba-label.is-right { right: 14px; }
-    .top-ba-label:hover { color: #FFFFFF; background: rgba(0, 119, 156, 0.45); border-color: rgba(127, 220, 245, 0.45); }
-    .top-ba-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-    }
-    .top-ba-dot.before { background: #8FA352; box-shadow: 0 0 8px rgba(143,163,82,0.8); }
-    .top-ba-dot.after { background: var(--cyan); box-shadow: 0 0 10px rgba(0,178,224,0.9); }
-
-    .top-ba-rail-wrap {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-    }
-    .top-ba-track {
-      position: relative;
-      width: 100%;
-      height: 5px;
-      background: rgba(255,255,255,0.16);
-      overflow: hidden;
-    }
-    .top-ba-fill {
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: var(--split);
-      background: linear-gradient(90deg, #748C3E 0%, #B7C75C 55%, var(--cyan) 100%);
-    }
-    .top-ba-knob {
-      position: absolute;
-      top: 50%;
-      left: var(--split);
-      transform: translate(-50%, -50%);
-      z-index: 6;
-      width: 30px;
-      height: 22px;
-      border-radius: 99px;
-      background: #FFFFFF;
-      color: var(--teal-dark);
-      font-size: 12px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 0 3px rgba(0, 178, 224, 0.35), 0 4px 12px rgba(0,0,0,0.4);
-      pointer-events: none;
-    }
-    .top-ba-range {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: ew-resize;
-      margin: 0;
-      z-index: 5;
-    }
-    .top-ba-hint-txt {
-      font-weight: 400;
-      opacity: 0.72;
-      text-transform: none;
-      letter-spacing: 0.02em;
-    }
-    @media (max-width: 680px) {
-      .top-ba-hint-txt { display: none; }
-      .top-ba-label { font-size: 10px; padding: 3px 8px; letter-spacing: 0.08em; }
-      .top-ba-label.is-left { left: 8px; }
-      .top-ba-label.is-right { right: 8px; }
-    }
-
-    /* ============================================================
        1. WHITE CLEAN STICKY HEADER (AQUA&SCAPE STYLE)
        ============================================================ */
     .site-header {
       position: sticky;
-      top: var(--bar-h);
+      top: 0;
       z-index: 80;
       height: var(--hdr-h);
       background: rgba(255, 255, 255, 0.97);
@@ -1293,31 +1179,6 @@
 </head>
 <body>
 
-  <!-- 0. TOP INTERACTIVE BEFORE / AFTER BAR ABOVE HEADER -->
-  <div class="top-ba-bar" role="region" aria-label="Сравнение фона аквариума До и После">
-    <div class="top-ba-inner">
-      <button class="top-ba-label is-left" type="button" onclick="animateHeroSplit(84)">
-        <span class="top-ba-dot before"></span>
-        <span data-i18n="bar_before">ДО</span>
-        <span class="top-ba-hint-txt" data-i18n="bar_before_h">· мутная вода</span>
-      </button>
-
-      <div class="top-ba-rail-wrap">
-        <div class="top-ba-track">
-          <div class="top-ba-fill"></div>
-        </div>
-        <div class="top-ba-knob" aria-hidden="true">⇆</div>
-        <input class="top-ba-range" id="hero-ba-range" type="range" min="0" max="100" value="52" aria-label="Потяните, чтобы сравнить аквариум До и После чистки" />
-      </div>
-
-      <button class="top-ba-label is-right" type="button" onclick="animateHeroSplit(10)">
-        <span class="top-ba-hint-txt" data-i18n="bar_after_h">кристалл ·</span>
-        <span data-i18n="bar_after">ПОСЛЕ</span>
-        <span class="top-ba-dot after"></span>
-      </button>
-    </div>
-  </div>
-
   <!-- 1. WHITE CLEAN STICKY HEADER -->
   <header class="site-header">
     <div class="wrap hdr-inner">
@@ -1735,9 +1596,8 @@
 
   <script>
     /* ============================================================
-       1. TOP BAR + FULL-SCREEN HERO BEFORE/AFTER ENGINE
+       1. FULL-SCREEN HERO BEFORE/AFTER ENGINE
        ============================================================ */
-    const heroRange = document.getElementById('hero-ba-range');
     const heroEl = document.getElementById('hero');
     const heroDragSurface = document.getElementById('hero-drag-surface');
     let heroSplitVal = 52;
@@ -1746,7 +1606,6 @@
     function setHeroSplit(pct) {
       heroSplitVal = Math.max(0, Math.min(100, Number(pct)));
       document.documentElement.style.setProperty('--split', heroSplitVal.toFixed(2) + '%');
-      heroRange.value = Math.round(heroSplitVal);
     }
 
     function animateHeroSplit(target, duration = 620) {
@@ -1762,12 +1621,6 @@
       }
       heroAnimRaf = requestAnimationFrame(frame);
     }
-
-    heroRange.addEventListener('input', (e) => {
-      if (window.scrollY > 260) window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (heroAnimRaf) cancelAnimationFrame(heroAnimRaf);
-      setHeroSplit(e.target.value);
-    });
 
     // Allow dragging directly anywhere on the Hero background too
     let draggingHero = false;
