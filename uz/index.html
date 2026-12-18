@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Akvaservis Toshkent (Aqua Service) — Akvarium tozalash va parvarish xizmati</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300779C'/%3E%3Cstop offset='100%25' stop-color='%2300B2E0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='36' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="../img/brand/logo-mark.svg" />
+  <link rel="apple-touch-icon" href="../img/brand/logo-avatar-1024.png" />
   <meta name="description" content="Akvaservis (Aqua Service) Toshkent — 60 daqiqada uy, ofis va restoranlarda akvarium tozalash va professional parvarish: grunt sifonkasi, xavfsiz suv almashtirish, filtr va kimyo. 300 000 so'mdan." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="google-site-verification" content="W4BjCSv0Un-JpBT4FgACTnM_Ck9UyyzHGkhQ_-nSwNs" />
@@ -43,6 +44,7 @@
           "Аквасервис Ташкент"
         ],
         "url": "https://aqua-service.uz/uz/",
+        "logo": "https://aqua-service.uz/img/brand/logo-avatar-1024.png",
         "image": "https://aqua-service.uz/img/v2/hero-after.webp",
         "description": "Akvaservis (Aqua Service) Toshkent — 60 daqiqada uy, ofis va restoranlarda akvarium tozalash va professional parvarish: grunt sifonkasi, xavfsiz suv almashtirish, filtr va kimyo. 300 000 so'mdan.",
         "telephone": "+998935584645",
@@ -64,6 +66,8 @@
         "openingHours": "Mo-Su 09:00-21:00",
         "sameAs": [
           "https://yandex.ru/profile/44565822619",
+          "https://www.olx.uz/d/obyavlenie/chistka-akvariuma-i-obsluzhivanie-s-vyezdom-akvarium-tozalash-ID4xQuk.html",
+          "https://birbir.uz/ru/tashkent/cat/uslugi/ukhod-za-zhivotnymi/o/chistka-akvariuma-s-vyyezdom-akvarium-tozalash-358334894",
           "https://t.me/+998935584645"
         ],
         "hasOfferCatalog": {
@@ -1240,9 +1244,53 @@
     footer {
       background: #041722;
       color: rgba(255,255,255,0.68);
-      padding: 28px 0 92px;
+      padding: 36px 0 92px;
       font-size: 13px;
       border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .eco-hub {
+      padding-bottom: 24px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .eco-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-soft);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .eco-sub { font-size: 13px; color: rgba(255,255,255,0.72); }
+    .eco-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .eco-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(127,220,245,0.22);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .eco-pill:hover {
+      background: rgba(0,178,224,0.18);
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .eco-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 8px rgba(34,197,94,0.75);
+      flex-shrink: 0;
     }
     .ftr-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; }
     .ftr-links a { color: var(--cyan-soft); font-weight: 500; }
@@ -1735,13 +1783,27 @@
   </section>
 
   <footer>
-    <div class="wrap ftr-inner">
-      <div><strong style="color:#FFFFFF;">Akvaservis (Aqua Service) Toshkent</strong> · Usta Oybek · Har kuni 09:00–21:00</div>
-      <div class="ftr-links">
-        <a href="tel:+998935584645" onclick="trackGoal('click_phone')">+998 93 558 46 45</a> ·
-        <a href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')">Telegram</a> ·
-        <a href="https://yandex.ru/profile/44565822619" target="_blank" rel="noopener">Yandex Xaritalar</a> ·
-        <a href="/" hreflang="ru">По-русски</a>
+    <div class="wrap">
+      <div class="eco-hub">
+        <div>
+          <div class="eco-title" data-i18n="eco_t">Aqua Service yagona ekotizimi</div>
+          <div class="eco-sub" data-i18n="eco_s">Toshkentdagi rasmiy sahifalarimiz va mijozlar fikrlari</div>
+        </div>
+        <div class="eco-pills">
+          <a class="eco-pill" href="https://yandex.ru/profile/44565822619" target="_blank" rel="noopener"><span class="eco-dot"></span><span data-i18n="eco_ym">Yandex Xaritalar · fikrlar</span></a>
+          <a class="eco-pill" href="https://www.olx.uz/d/obyavlenie/chistka-akvariuma-i-obsluzhivanie-s-vyezdom-akvarium-tozalash-ID4xQuk.html" target="_blank" rel="noopener"><span class="eco-dot"></span><span data-i18n="eco_olx">OLX.uz · Toshkentda #1</span></a>
+          <a class="eco-pill" href="https://birbir.uz/ru/tashkent/cat/uslugi/ukhod-za-zhivotnymi/o/chistka-akvariuma-s-vyyezdom-akvarium-tozalash-358334894" target="_blank" rel="noopener"><span class="eco-dot"></span><span>BirBir.uz</span></a>
+          <a class="eco-pill" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')"><span class="eco-dot"></span><span>Telegram</span></a>
+        </div>
+      </div>
+      <div class="ftr-inner">
+        <div><strong style="color:#FFFFFF;">Akvaservis (Aqua Service) Toshkent</strong> · Usta Oybek · Har kuni 09:00–21:00</div>
+        <div class="ftr-links">
+          <a href="tel:+998935584645" onclick="trackGoal('click_phone')">+998 93 558 46 45</a> ·
+          <a href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')">Telegram</a> ·
+          <a href="https://yandex.ru/profile/44565822619" target="_blank" rel="noopener">Yandex Xaritalar</a> ·
+          <a href="/" hreflang="ru">По-русски</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -2089,6 +2151,7 @@
         q3_h: 'Как узнать точную цену до приезда?', q3_p: 'Просто пришлите фото аквариума в Telegram на номер +998 93 558 46 45 — через 2 минуты назовём точную фиксированную сумму.',
         q4_h: 'Выезжаете по всему Ташкенту и в выходные?', q4_p: 'Да, работаем ежедневно с 09:00 до 21:00 во всех районах Ташкента, возможен срочный выезд в день обращения.',
         end_k: 'Аквасервис · Aqua Service · Ташкент', end_h: 'Готовы вернуть аквариуму кристальную воду?', end_p: 'Пришлите фото в Telegram — за 2 минуты подскажем решение и точную цену.', end_tg: '✈ Оценить по фото в Telegram',
+        eco_t: 'Единая экосистема Aqua Service', eco_s: 'Наши официальные площадки и отзывы клиентов в Ташкенте', eco_ym: 'Яндекс Карты · отзывы', eco_olx: 'OLX.uz · #1 в Ташкенте',
         fab_t: 'Рассчитать чистку', fab_s: '1 минута · от 300 000 сум',
         mob_call: '📞 Позвонить', mob_tg: '✈ Фото в Telegram'
       },
@@ -2135,6 +2198,7 @@
         q3_h: 'Aniq narxni qanday bilsam bo\'ladi?', q3_p: 'Akvarium rasmini +998 93 558 46 45 Telegramiga yuboring — 2 daqiqada aniq narxni aytamiz.',
         q4_h: 'Toshkent bo\'ylab dam olish kunlari ham ishlaysizmi?', q4_p: 'Ha, har kuni 09:00 dan 21:00 gacha Toshkentning barcha tumanlariga boramiz.',
         end_k: 'Akvaservis · Aqua Service · Toshkent', end_h: 'Akvariumingizni yana tiniq qilishga tayyormisiz?', end_p: 'Telegramga rasm yuboring — 2 daqiqada yechim va aniq narxni aytamiz.', end_tg: '✈ Telegramda rasm orqali baholash',
+        eco_t: 'Aqua Service yagona ekotizimi', eco_s: 'Toshkentdagi rasmiy sahifalarimiz va mijozlar fikrlari', eco_ym: 'Yandex Xaritalar · fikrlar', eco_olx: 'OLX.uz · Toshkentda #1',
         fab_t: 'Narxni bilish', fab_s: '1 daqiqa · 300 000 so\'mdan',
         mob_call: '📞 Qo\'ng\'iroq', mob_tg: '✈ Telegramga rasm'
       }
