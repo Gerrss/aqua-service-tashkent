@@ -221,6 +221,10 @@
       overflow: hidden;
       isolation: isolate;
     }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+    }
     .hero-bg-stage {
       position: absolute;
       inset: 0;
@@ -275,9 +279,7 @@
       z-index: 4;
       pointer-events: none;
       transform: translateX(-1px);
-      transition: opacity 0.32s ease;
     }
-    .hero-beam.is-parked { opacity: 0; }
     .hero-beam::after {
       content: '⇆';
       position: absolute;
@@ -307,7 +309,7 @@
       position: absolute;
       right: 24px;
       bottom: 24px;
-      z-index: 6;
+      z-index: 7;
       display: flex;
       gap: 8px;
       pointer-events: auto;
@@ -432,13 +434,45 @@
       animation: bobDown 2.2s ease-in-out infinite;
     }
 
-    @media (max-width: 780px) {
-      .hero-layer { background-position: 54% center; }
-      .hero-vignette {
-        background: linear-gradient(180deg, rgba(6,20,15,0.82) 0%, rgba(6,20,15,0.52) 55%, rgba(6,20,15,0.72) 100%);
+    @media (max-width: 820px) {
+      .hero {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        min-height: calc(100svh - var(--top-offset));
       }
-      .hero-beam::after { width: 32px; height: 32px; font-size: 13px; top: 28px; }
-      .hero-badges { right: 14px; bottom: 14px; }
+      .hero-media {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        min-height: 230px;
+        max-height: 44svh;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .hero-layer {
+        background-position: center center;
+        background-size: cover;
+      }
+      .hero-vignette {
+        background: linear-gradient(180deg, rgba(6,20,15,0.16) 0%, rgba(6,20,15,0) 20%, rgba(6,20,15,0) 68%, #06140F 100%);
+      }
+      .hero-beam::after { width: 32px; height: 32px; font-size: 13px; top: 26px; }
+      .hero-badges { right: 12px; bottom: 12px; gap: 6px; }
+      .hero-badge-btn { font-size: 10px; padding: 5px 10px; letter-spacing: 0.1em; }
+      .hero-content {
+        padding: 18px 0 84px;
+        flex: 1;
+        display: flex;
+        align-items: center;
+      }
+      .hero-eyebrow { margin-bottom: 10px; font-size: 10.5px; letter-spacing: 0.16em; }
+      .hero-title { margin-bottom: 12px; font-size: clamp(2.15rem, 8.8vw, 2.8rem); }
+      .hero-title .nature-word { font-size: clamp(2.85rem, 12vw, 3.8rem); }
+      .hero-sub { margin-bottom: 18px; font-size: 14px; line-height: 1.5; }
+      .hero-cta-row { gap: 14px; }
+      .btn-glow-pill { padding: 13px 22px; font-size: 15px; }
       .hero-scroll-cue { display: none; }
     }
 
@@ -1244,15 +1278,21 @@
 
   <!-- 2. FULL-SCREEN HERO WITH SPLIT BACKGROUND -->
   <section class="hero" id="hero">
-    <div class="hero-bg-stage" aria-hidden="true">
-      <div class="hero-layer hero-layer-after"></div>
-      <div class="hero-before-clip">
-        <div class="hero-layer hero-layer-before"></div>
+    <div class="hero-media" id="hero-media">
+      <div class="hero-bg-stage" aria-hidden="true">
+        <div class="hero-layer hero-layer-after"></div>
+        <div class="hero-before-clip">
+          <div class="hero-layer hero-layer-before"></div>
+        </div>
+      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-beam" aria-hidden="true"></div>
+      <div class="hero-drag-surface" id="hero-drag-surface" title="Потяните влево или вправо"></div>
+      <div class="hero-badges">
+        <button class="hero-badge-btn before" type="button" onclick="animateHeroSplit(getSplitBounds().maxPct, 850, true)" data-i18n="badge_before">До чистки</button>
+        <button class="hero-badge-btn after" type="button" onclick="animateHeroSplit(getSplitBounds().minPct, 850, true)" data-i18n="badge_after">После 60 мин</button>
       </div>
     </div>
-    <div class="hero-vignette" aria-hidden="true"></div>
-    <div class="hero-beam" aria-hidden="true"></div>
-    <div class="hero-drag-surface" id="hero-drag-surface" title="Потяните влево или вправо"></div>
 
     <div class="wrap hero-content">
       <div class="hero-box">
@@ -1274,10 +1314,6 @@
       </div>
     </div>
 
-    <div class="hero-badges">
-      <button class="hero-badge-btn before" type="button" onclick="animateHeroSplit(100, 900, true)" data-i18n="badge_before">До чистки</button>
-      <button class="hero-badge-btn after" type="button" onclick="animateHeroSplit(0, 900, true)" data-i18n="badge_after">После 60 мин</button>
-    </div>
     <a class="hero-scroll-cue" href="#story" aria-label="Листать вниз">⌄</a>
   </section>
 
@@ -1627,12 +1663,21 @@
        1. FULL-SCREEN HERO BEFORE/AFTER ENGINE
        ============================================================ */
     const heroEl = document.getElementById('hero');
-    const heroBeamEl = heroEl.querySelector('.hero-beam');
+    const heroMediaEl = document.getElementById('hero-media');
     const heroDragSurface = document.getElementById('hero-drag-surface');
     let heroSplitVal = 52;
     let heroAnimRaf = null;
     let heroUserInteracted = false;
     const heroIntroTimers = [];
+
+    function getSplitBounds() {
+      const w = heroMediaEl.getBoundingClientRect().width || window.innerWidth || 1200;
+      const edgeSafePct = (28 / w) * 100;
+      return {
+        minPct: Math.max(6.5, edgeSafePct),
+        maxPct: Math.min(90, 100 - edgeSafePct)
+      };
+    }
 
     function cancelHeroIntro() {
       heroUserInteracted = true;
@@ -1640,32 +1685,32 @@
     }
 
     function setHeroSplit(pct) {
-      heroSplitVal = Math.max(0, Math.min(100, Number(pct)));
+      const { minPct, maxPct } = getSplitBounds();
+      heroSplitVal = Math.max(minPct, Math.min(maxPct, Number(pct)));
       document.documentElement.style.setProperty('--split', heroSplitVal.toFixed(2) + '%');
-      if (heroBeamEl) {
-        heroBeamEl.classList.toggle('is-parked', heroSplitVal <= 0.3 || heroSplitVal >= 99.7);
-      }
     }
 
     function animateHeroSplit(target, duration = 720, fromUser = false) {
       if (fromUser) cancelHeroIntro();
       if (window.scrollY > 260) window.scrollTo({ top: 0, behavior: 'smooth' });
       if (heroAnimRaf) cancelAnimationFrame(heroAnimRaf);
+      const { minPct, maxPct } = getSplitBounds();
+      const clampedTarget = Math.max(minPct, Math.min(maxPct, Number(target)));
       const start = heroSplitVal;
       const t0 = performance.now();
       function frame(now) {
         const p = Math.min(1, (now - t0) / duration);
         const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-        setHeroSplit(start + (target - start) * ease);
+        setHeroSplit(start + (clampedTarget - start) * ease);
         if (p < 1) heroAnimRaf = requestAnimationFrame(frame);
       }
       heroAnimRaf = requestAnimationFrame(frame);
     }
 
-    // Allow dragging directly anywhere on the Hero background too
+    // Allow dragging directly anywhere on the Hero aquarium stage
     let draggingHero = false;
     function updateFromPointer(clientX) {
-      const rect = heroEl.getBoundingClientRect();
+      const rect = heroMediaEl.getBoundingClientRect();
       const pct = ((clientX - rect.left) / rect.width) * 100;
       setHeroSplit(pct);
     }
@@ -1682,17 +1727,18 @@
     });
     heroDragSurface.addEventListener('pointerup', () => { draggingHero = false; });
     heroDragSurface.addEventListener('pointercancel', () => { draggingHero = false; });
+    window.addEventListener('resize', () => setHeroSplit(heroSplitVal));
 
-    // Full-sweep preview on first load: hold 800ms -> sweep right to 100% (dirty) -> hold 800ms -> sweep left to 0% (100% clean)
+    // Safe-edge preview sweep on first load: hold 800ms -> right stop (~90%) -> hold 800ms -> left stop (~6.5%, full clean tank, handle always visible)
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const holdMs = 800;
-      const toRightMs = 1150;
-      const toLeftMs = 1650;
+      const toRightMs = 1100;
+      const toLeftMs = 1550;
       heroIntroTimers.push(setTimeout(() => {
-        if (!heroUserInteracted) animateHeroSplit(100, toRightMs);
+        if (!heroUserInteracted) animateHeroSplit(getSplitBounds().maxPct, toRightMs);
       }, holdMs));
       heroIntroTimers.push(setTimeout(() => {
-        if (!heroUserInteracted) animateHeroSplit(0, toLeftMs);
+        if (!heroUserInteracted) animateHeroSplit(getSplitBounds().minPct, toLeftMs);
       }, holdMs + toRightMs + holdMs));
     }
 
