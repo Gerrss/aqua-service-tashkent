@@ -652,8 +652,31 @@
       overflow: hidden;
       background: #06140F;
       user-select: none;
+      -webkit-user-select: none;
       touch-action: pan-y;
+      cursor: ew-resize;
     }
+    .ba-stage.is-loading img { opacity: 0.55; transition: opacity 0.2s ease; }
+    .ba-stage::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.28);
+      border-top-color: #FFFFFF;
+      z-index: 8;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .ba-stage.is-loading::after {
+      opacity: 1;
+      animation: baSpin 0.7s linear infinite;
+    }
+    @keyframes baSpin { to { transform: rotate(360deg); } }
     .ba-stage img {
       position: absolute;
       inset: 0;
@@ -661,11 +684,14 @@
       height: 100%;
       object-fit: cover;
       pointer-events: none;
+      transition: opacity 0.2s ease;
     }
     .ba-before-clip {
       position: absolute;
       inset: 0;
       clip-path: inset(0 50% 0 0);
+      pointer-events: none;
+      will-change: clip-path;
     }
     .ba-divider {
       position: absolute;
@@ -674,6 +700,7 @@
       background: #FFFFFF;
       box-shadow: 0 0 14px rgba(0,178,224,0.8);
       pointer-events: none;
+      transform: translateX(-1px);
       z-index: 4;
     }
     .ba-handle {
@@ -694,21 +721,21 @@
     .ba-pill {
       position: absolute;
       top: 14px;
-      z-index: 4;
+      z-index: 6;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.12em;
       padding: 5px 12px;
       border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.22);
       color: #FFFFFF;
       backdrop-filter: blur(6px);
+      cursor: pointer;
+      transition: transform 0.15s;
     }
+    .ba-pill:hover { transform: translateY(-1px); }
     .ba-pill.l { left: 14px; background: rgba(20,28,22,0.78); }
     .ba-pill.r { right: 14px; background: rgba(0,119,156,0.88); }
-    .ba-range {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      opacity: 0; cursor: ew-resize; z-index: 6; margin: 0;
-    }
     .ba-tabs {
       display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap;
     }
@@ -1309,16 +1336,15 @@
 
       <div class="case-grid reveal">
         <div class="ba-frame">
-          <div class="ba-stage" id="case-stage">
-            <img id="case-after" src="img/02-after-front.jpg" alt="Аквариум после чистки Aqua Service Ташкент" />
+          <div class="ba-stage" id="case-stage" tabindex="0" role="slider" aria-label="Сравнение реального кейса До и После" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <img id="case-after" src="img/02-after-front.webp" alt="Аквариум после чистки Aqua Service Ташкент" decoding="async" />
             <div class="ba-before-clip" id="case-before-clip">
-              <img id="case-before" src="img/03-before-front.jpg" alt="Аквариум до чистки" />
+              <img id="case-before" src="img/03-before-front.webp" alt="Аквариум до чистки" decoding="async" />
             </div>
-            <span class="ba-pill l" data-i18n="bar_before">ДО</span>
-            <span class="ba-pill r" data-i18n="bar_after">ПОСЛЕ</span>
+            <button class="ba-pill l" type="button" onclick="animateCaseSplit(96)" data-i18n="bar_before">ДО</button>
+            <button class="ba-pill r" type="button" onclick="animateCaseSplit(4)" data-i18n="bar_after">ПОСЛЕ</button>
             <div class="ba-divider" id="case-divider"></div>
             <div class="ba-handle" id="case-handle">⇆</div>
-            <input class="ba-range" id="case-range" type="range" min="4" max="96" value="50" aria-label="Сравнение реального кейса До и После" />
           </div>
           <div class="ba-tabs">
             <button class="ba-tab active" type="button" onclick="setAngle(0, this)" data-i18n="ang0">Прямой вид</button>
@@ -1698,33 +1724,113 @@
     toggleFab();
 
     /* ============================================================
-       3. REAL CASE BEFORE/AFTER SLIDER (3 ANGLES)
+       3. REAL CASE BEFORE/AFTER SLIDER (3 ANGLES + PRELOAD + POINTER DRAG)
        ============================================================ */
     const ANGLES = [
-      { before: 'img/03-before-front.jpg', after: 'img/02-after-front.jpg' },
-      { before: 'img/05-before-angle.jpg', after: 'img/04-after-angle.jpg' },
-      { before: 'img/07-before-top.jpg',   after: 'img/06-after-top.jpg' }
+      { before: 'img/03-before-front.webp', after: 'img/02-after-front.webp' },
+      { before: 'img/05-before-angle.webp', after: 'img/04-after-angle.webp' },
+      { before: 'img/07-before-top.webp',   after: 'img/06-after-top.webp' }
     ];
-    const caseRange = document.getElementById('case-range');
+    const caseStage = document.getElementById('case-stage');
+    const caseBeforeImg = document.getElementById('case-before');
+    const caseAfterImg = document.getElementById('case-after');
     const caseClip = document.getElementById('case-before-clip');
     const caseDiv = document.getElementById('case-divider');
     const caseHandle = document.getElementById('case-handle');
+    const angleImgCache = new Map();
+    let caseSplitVal = 50;
+    let caseAnimRaf = null;
+    let angleReqId = 0;
+
+    function preloadImg(src) {
+      if (angleImgCache.has(src)) return angleImgCache.get(src);
+      const p = new Promise((resolve) => {
+        const im = new Image();
+        im.decoding = 'async';
+        const done = () => resolve(im);
+        im.onload = () => (im.decode ? im.decode().then(done, done) : done());
+        im.onerror = done;
+        im.src = src;
+      });
+      angleImgCache.set(src, p);
+      return p;
+    }
+
+    // Warm all 3 angles right after initial paint so tab clicks are instant (0 ms)
+    function warmAllAngles() {
+      ANGLES.forEach(a => { preloadImg(a.before); preloadImg(a.after); });
+    }
+    if (document.readyState === 'complete') warmAllAngles();
+    else window.addEventListener('load', warmAllAngles, { once: true });
 
     function applyCaseSplit(v) {
-      caseClip.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
-      caseDiv.style.left = v + '%';
-      caseHandle.style.left = v + '%';
+      caseSplitVal = Math.max(0, Math.min(100, Number(v)));
+      caseClip.style.clipPath = `inset(0 ${(100 - caseSplitVal).toFixed(2)}% 0 0)`;
+      caseDiv.style.left = caseSplitVal.toFixed(2) + '%';
+      caseHandle.style.left = caseSplitVal.toFixed(2) + '%';
+      caseStage.setAttribute('aria-valuenow', String(Math.round(caseSplitVal)));
     }
-    caseRange.addEventListener('input', e => applyCaseSplit(Number(e.target.value)));
+
+    function animateCaseSplit(target, duration = 480) {
+      if (caseAnimRaf) cancelAnimationFrame(caseAnimRaf);
+      const start = caseSplitVal;
+      const t0 = performance.now();
+      function frame(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        applyCaseSplit(start + (target - start) * ease);
+        if (p < 1) caseAnimRaf = requestAnimationFrame(frame);
+      }
+      caseAnimRaf = requestAnimationFrame(frame);
+    }
+
+    let draggingCase = false;
+    function updateCaseFromPointer(clientX) {
+      const rect = caseStage.getBoundingClientRect();
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      applyCaseSplit(pct);
+    }
+    caseStage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.ba-pill')) return;
+      if (caseAnimRaf) cancelAnimationFrame(caseAnimRaf);
+      draggingCase = true;
+      caseStage.setPointerCapture(e.pointerId);
+      updateCaseFromPointer(e.clientX);
+    });
+    caseStage.addEventListener('pointermove', (e) => {
+      if (!draggingCase) return;
+      updateCaseFromPointer(e.clientX);
+    });
+    caseStage.addEventListener('pointerup', () => { draggingCase = false; });
+    caseStage.addEventListener('pointercancel', () => { draggingCase = false; });
+    caseStage.addEventListener('dragstart', (e) => e.preventDefault());
+    caseStage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); applyCaseSplit(caseSplitVal - 5); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); applyCaseSplit(caseSplitVal + 5); }
+    });
     applyCaseSplit(50);
 
     function setAngle(idx, btn) {
-      document.getElementById('case-before').src = ANGLES[idx].before;
-      document.getElementById('case-after').src = ANGLES[idx].after;
+      const pair = ANGLES[idx];
+      if (!pair) return;
       document.querySelectorAll('.ba-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      caseRange.value = 50;
-      applyCaseSplit(50);
+      if (btn) btn.classList.add('active');
+      const reqId = ++angleReqId;
+      const pBefore = preloadImg(pair.before);
+      const pAfter = preloadImg(pair.after);
+      let settled = false;
+      const showSpinner = setTimeout(() => {
+        if (!settled && reqId === angleReqId) caseStage.classList.add('is-loading');
+      }, 90);
+      Promise.all([pBefore, pAfter]).then(() => {
+        settled = true;
+        clearTimeout(showSpinner);
+        if (reqId !== angleReqId) return;
+        caseBeforeImg.src = pair.before;
+        caseAfterImg.src = pair.after;
+        caseStage.classList.remove('is-loading');
+        applyCaseSplit(50);
+      });
     }
 
     /* ============================================================
