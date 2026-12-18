@@ -230,27 +230,44 @@
       gap: 11px;
     }
     .brand-mark {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1.5px solid var(--teal-dark);
       display: grid;
       place-items: center;
-      color: var(--teal-dark);
-      background: radial-gradient(circle at 30% 30%, #E8F9FD 0%, #FFFFFF 70%);
+      background: radial-gradient(circle at 28% 24%, #ECFFF7 0%, #E5FAFF 56%, #FFFFFF 100%);
+      box-shadow: 0 2px 10px rgba(0, 174, 152, 0.16);
       flex-shrink: 0;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .brand-mark svg { width: 22px; height: 22px; }
+    .brand:hover .brand-mark {
+      transform: scale(1.05);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.26);
+    }
+    .brand-mark svg { width: 40px; height: 40px; display: block; }
     .brand-word {
       font-family: var(--font-display);
-      font-weight: 300;
-      font-size: 17px;
+      font-weight: 400;
+      font-size: 17.5px;
       letter-spacing: 0.14em;
-      line-height: 1.05;
-      color: var(--teal-dark);
+      line-height: 1.06;
+      background: linear-gradient(100deg, #0D6E4E 0%, #007A8C 52%, #00A0D6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       text-transform: uppercase;
     }
-    .brand-word span { display: block; font-size: 10px; letter-spacing: 0.24em; color: var(--teal); font-family: var(--font-body); font-weight: 500; }
+    .brand-word span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      background: linear-gradient(90deg, #169B5A 0%, #00A8D6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
 
     .hdr-nav {
       display: flex;
@@ -1452,9 +1469,28 @@
     <div class="wrap hdr-inner">
       <a class="brand" href="#">
         <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <path d="M16 4 C10 11, 7 16, 7 20 a9 9 0 0 0 18 0 C25 16, 22 11, 16 4 Z" />
-            <path d="M12 21 c1.5-2.5 3.5-4.5 6-6" />
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="aqRing" x1="4" y1="36" x2="36" y2="4" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#16A34A" />
+                <stop offset="48%" stop-color="#00B8A9" />
+                <stop offset="100%" stop-color="#00B2E0" />
+              </linearGradient>
+              <linearGradient id="aqDropFill" x1="12" y1="32" x2="28" y2="8" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#16A34A" />
+                <stop offset="46%" stop-color="#00BC9F" />
+                <stop offset="100%" stop-color="#2CC8F4" />
+              </linearGradient>
+              <linearGradient id="aqDropStroke" x1="11" y1="32" x2="29" y2="8" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0F8241" />
+                <stop offset="50%" stop-color="#008F86" />
+                <stop offset="100%" stop-color="#0089BA" />
+              </linearGradient>
+            </defs>
+            <circle cx="20" cy="20" r="18.2" stroke="url(#aqRing)" stroke-width="2" fill="url(#aqDropFill)" fill-opacity="0.08" />
+            <path d="M20 8.5 C14.6 15, 11.8 19.6, 11.8 23.2 a8.2 8.2 0 0 0 16.4 0 C28.2 19.6, 25.4 15, 20 8.5 Z" fill="url(#aqDropFill)" stroke="url(#aqDropStroke)" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M16.2 24.4 c1.2-2.2 2.9-4 5.2-5.4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-opacity="0.92" />
+            <circle cx="23.4" cy="17.2" r="1.15" fill="#FFFFFF" fill-opacity="0.78" />
           </svg>
         </div>
         <div class="brand-word">Aqua Service <span>Toshkent</span></div>
