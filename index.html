@@ -55,7 +55,7 @@
       --bar-h: 40px;
       --hdr-h: 68px;
       --top-offset: calc(var(--bar-h) + var(--hdr-h));
-      --split: 68%;
+      --split: 52%;
 
       --dark-eco: #06140F;
       --dark-ocean: #03283B;
@@ -348,7 +348,7 @@
       width: 103%;
       height: 103%;
       background-size: cover;
-      background-position: right center;
+      background-position: center center;
       animation: heroZoom 22s ease-in-out infinite alternate;
       will-change: transform;
     }
@@ -373,8 +373,8 @@
       inset: 0;
       z-index: 3;
       background:
-        linear-gradient(90deg, rgba(6, 20, 15, 0.90) 0%, rgba(6, 20, 15, 0.68) 36%, rgba(6, 20, 15, 0.16) 66%, rgba(6, 20, 15, 0.14) 100%),
-        linear-gradient(180deg, rgba(6, 20, 15, 0.28) 0%, rgba(6, 20, 15, 0) 24%, rgba(6, 20, 15, 0.45) 100%);
+        linear-gradient(90deg, rgba(6, 20, 15, 0.80) 0%, rgba(6, 20, 15, 0.46) 36%, rgba(6, 20, 15, 0.05) 64%, rgba(6, 20, 15, 0.14) 100%),
+        linear-gradient(180deg, rgba(6, 20, 15, 0.22) 0%, rgba(6, 20, 15, 0) 22%, rgba(6, 20, 15, 0.36) 100%);
       pointer-events: none;
     }
     /* Crisp luminous divider beam across the entire full-screen background */
@@ -545,7 +545,7 @@
     }
 
     @media (max-width: 780px) {
-      .hero-layer { background-position: 72% center; }
+      .hero-layer { background-position: 54% center; }
       .hero-vignette {
         background: linear-gradient(180deg, rgba(6,20,15,0.82) 0%, rgba(6,20,15,0.52) 55%, rgba(6,20,15,0.72) 100%);
       }
@@ -1307,7 +1307,7 @@
           <div class="top-ba-fill"></div>
         </div>
         <div class="top-ba-knob" aria-hidden="true">⇆</div>
-        <input class="top-ba-range" id="hero-ba-range" type="range" min="0" max="100" value="68" aria-label="Потяните, чтобы сравнить аквариум До и После чистки" />
+        <input class="top-ba-range" id="hero-ba-range" type="range" min="0" max="100" value="52" aria-label="Потяните, чтобы сравнить аквариум До и После чистки" />
       </div>
 
       <button class="top-ba-label is-right" type="button" onclick="animateHeroSplit(10)">
@@ -1740,7 +1740,7 @@
     const heroRange = document.getElementById('hero-ba-range');
     const heroEl = document.getElementById('hero');
     const heroDragSurface = document.getElementById('hero-drag-surface');
-    let heroSplitVal = 68;
+    let heroSplitVal = 52;
     let heroAnimRaf = null;
 
     function setHeroSplit(pct) {
@@ -1792,10 +1792,10 @@
     // Subtle welcome sweep on first load so visitor immediately discovers the live Hero cleaner
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTimeout(() => {
-        if (!draggingHero && heroSplitVal === 68) {
-          animateHeroSplit(84, 850);
-          setTimeout(() => { if (!draggingHero) animateHeroSplit(46, 1050); }, 950);
-          setTimeout(() => { if (!draggingHero) animateHeroSplit(68, 850); }, 2100);
+        if (!draggingHero && heroSplitVal === 52) {
+          animateHeroSplit(70, 850);
+          setTimeout(() => { if (!draggingHero) animateHeroSplit(34, 1050); }, 950);
+          setTimeout(() => { if (!draggingHero) animateHeroSplit(52, 850); }, 2100);
         }
       }, 900);
     }
