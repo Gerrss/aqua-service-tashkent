@@ -165,7 +165,7 @@
     :root {
       --hdr-h: 68px;
       --top-offset: var(--hdr-h);
-      --split: 52%;
+      --split: 65%;
 
       --dark-eco: #06140F;
       --dark-ocean: #03283B;
@@ -419,10 +419,10 @@
       box-shadow: 0 0 0 6px rgba(0, 178, 224, 0.34), 0 6px 22px rgba(0,0,0,0.5);
     }
     .hero-beam.is-hinting .hero-handle {
-      animation: heroHandleHalo 2.6s ease-in-out infinite;
+      animation: heroHandleHalo 1.7s ease-in-out infinite;
     }
     .hero-beam.is-hinting .hero-handle-arrows {
-      animation: heroArrowsShimmer 2.6s ease-in-out infinite;
+      animation: heroArrowsShimmer 1.7s ease-in-out infinite;
     }
     /* Direct drag overlay on right/open area of Hero */
     .hero-drag-surface {
@@ -1413,7 +1413,7 @@
         text-shadow: none;
       }
       18% {
-        opacity: 0.22;
+        opacity: 0.25;
         color: var(--teal);
         transform: scale(0.92);
         text-shadow: none;
@@ -1421,11 +1421,11 @@
       36% {
         opacity: 1;
         color: #0092BD;
-        transform: scale(1.1);
+        transform: scale(1.24);
         text-shadow: 0 0 7px rgba(0, 178, 224, 0.65);
       }
       52% {
-        opacity: 0.30;
+        opacity: 0.33;
         color: var(--teal);
         transform: scale(0.95);
         text-shadow: none;
@@ -1884,7 +1884,7 @@
     const heroMediaEl = document.getElementById('hero-media');
     const heroBeamEl = document.getElementById('hero-beam');
     const heroDragSurface = document.getElementById('hero-drag-surface');
-    let heroSplitVal = 52;
+    let heroSplitVal = 65;
     let heroAnimRaf = null;
     let heroIntroTimer = null;
     let heroUserInteracted = false;
@@ -1893,8 +1893,8 @@
       const w = heroMediaEl.getBoundingClientRect().width || window.innerWidth || 1200;
       const edgeSafePct = (28 / w) * 100;
       return {
-        minPct: Math.max(6.5, edgeSafePct),
-        maxPct: Math.min(90, 100 - edgeSafePct)
+        minPct: Math.max(8.5, edgeSafePct),
+        maxPct: Math.min(93, 100 - edgeSafePct)
       };
     }
 
@@ -1961,9 +1961,9 @@
     heroDragSurface.addEventListener('pointercancel', () => { draggingHero = false; });
     window.addEventListener('resize', () => setHeroSplit(heroSplitVal));
 
-    // Safe-edge preview sweep on first load: hold 800ms -> right stop (~90%) -> immediately return left (~6.5%, no turnaround pause) -> gentle arrow shimmer hint
+    // Safe-edge preview sweep on first load (tuned by Artem): hold 300ms at 65% -> right stop (~93%, 1100ms) -> immediately return left (~8.5%, 1550ms, no turnaround pause) -> 1.7s arrow shimmer hint
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const startHoldMs = 800;
+      const startHoldMs = 300;
       const toRightMs = 1100;
       const toLeftMs = 1550;
       heroIntroTimer = setTimeout(() => {
