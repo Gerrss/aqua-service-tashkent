@@ -1886,7 +1886,7 @@
     const heroDragSurface = document.getElementById('hero-drag-surface');
     let heroSplitVal = 52;
     let heroAnimRaf = null;
-    let heroIntroRaf = null;
+    let heroIntroTimer = null;
     let heroUserInteracted = false;
 
     function getSplitBounds() {
@@ -1905,9 +1905,9 @@
     function cancelHeroIntro() {
       heroUserInteracted = true;
       setHeroHint(false);
-      if (heroIntroRaf) {
-        cancelAnimationFrame(heroIntroRaf);
-        heroIntroRaf = null;
+      if (heroIntroTimer) {
+        clearTimeout(heroIntroTimer);
+        heroIntroTimer = null;
       }
     }
 
@@ -1961,12 +1961,13 @@
     heroDragSurface.addEventListener('pointercancel', () => { draggingHero = false; });
     window.addEventListener('resize', () => setHeroSplit(heroSplitVal));
 
-    // Immediate safe-edge preview sweep on first load (no delays): 52% -> right stop (~90%) -> immediately left stop (~6.5%) -> gentle arrow shimmer hint
+    // Safe-edge preview sweep on first load: hold 800ms -> right stop (~90%) -> immediately return left (~6.5%, no turnaround pause) -> gentle arrow shimmer hint
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const startHoldMs = 800;
       const toRightMs = 1100;
       const toLeftMs = 1550;
-      heroIntroRaf = requestAnimationFrame(() => {
-        heroIntroRaf = null;
+      heroIntroTimer = setTimeout(() => {
+        heroIntroTimer = null;
         if (heroUserInteracted) return;
         animateHeroSplit(getSplitBounds().maxPct, toRightMs, false, () => {
           if (heroUserInteracted) return;
@@ -1974,7 +1975,7 @@
             if (!heroUserInteracted) setHeroHint(true);
           });
         });
-      });
+      }, startHoldMs);
     }
 
     /* ============================================================
