@@ -119,7 +119,7 @@
             "name": "Нужно ли мне что-то покупать заранее для чистки аквариума?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ничего покупать не нужно. Мастер Ойбек привозит сифон, скребки, шланги, защитный коврик, бахилы и нужную аквариумную химию."
+              "text": "Ничего покупать не нужно. Наш специалист привозит сифон, скребки, шланги, защитный коврик, бахилы и нужную аквариумную химию."
             }
           },
           {
@@ -332,6 +332,17 @@
     @media (max-width: 980px) { .hdr-nav { display: none; } }
     @media (max-width: 640px) {
       .hdr-phone span { display: none; }
+      /* Значок трубки: невидимая зона нажатия 44×44 px, ширина шапки при этом не меняется */
+      .hdr-phone { position: relative; }
+      .hdr-phone::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 44px;
+        height: 44px;
+        transform: translate(-50%, -50%);
+      }
       .btn-hdr { display: none; }
       .wrap { padding: 0 16px; }
     }
@@ -806,7 +817,7 @@
     .reveal.is-in { opacity: 1; transform: none; }
 
     /* ============================================================
-       5. REAL CASE BEFORE/AFTER SLIDER + STATS + MARQUEE
+       5. BEFORE/AFTER EXAMPLE SLIDER + STATS + MARQUEE
        ============================================================ */
     .case-grid {
       display: grid;
@@ -1184,6 +1195,13 @@
       line-height: 1;
     }
     .calc-price-note { font-size: 12.5px; color: var(--ink-muted); margin-top: 5px; }
+    /* Подпись «минимальный выезд»: видна, только когда расчёт упёрся в нижнюю границу цены */
+    .calc-min-note { color: var(--teal-dark); font-weight: 600; }
+    .calc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 520px) {
+      .calc-actions { width: 100%; }
+      .calc-actions .btn-teal { flex: 1 1 100%; justify-content: center; }
+    }
     .btn-teal {
       display: inline-flex;
       align-items: center;
@@ -1198,6 +1216,8 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .btn-teal:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0, 119, 156, 0.4); }
+    /* Кнопка звонка рядом с расчётом: тот же вид, сплошной тёмный тил, чтобы отличалась от Telegram */
+    .btn-teal.btn-call { background: var(--teal-dark); }
 
     /* ============================================================
        9. 3 PACKAGES (ALL BUDGETS) + FAQ
@@ -1258,6 +1278,7 @@
     details.faq-item summary::after { content: '+'; font-size: 22px; font-weight: 300; color: var(--teal); transition: transform 0.2s; }
     details.faq-item[open] summary::after { transform: rotate(45deg); }
     details.faq-item p { margin: 12px 0 0; font-size: 14px; font-weight: 300; color: var(--ink-muted); }
+    details.faq-item p a { color: var(--teal); font-weight: 600; white-space: nowrap; border-bottom: 1px solid currentColor; }
 
     /* ============================================================
        10. FINAL CTA & FOOTER + FLOATING PULSING BUTTON
@@ -1383,7 +1404,8 @@
       flex: 1; text-align: center; padding: 12px 10px; border-radius: 999px;
       font-size: 13.5px; font-weight: 600;
     }
-    .mob-bar .m-call { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+    /* Обе кнопки яркие: звонок — белая (как главная кнопка первого экрана), Telegram — градиент */
+    .mob-bar .m-call { background: var(--white); color: var(--teal-dark); }
     .mob-bar .m-tg { background: linear-gradient(135deg, var(--teal), var(--cyan)); color: #FFFFFF; }
     @media (max-width: 680px) {
       .mob-bar { display: flex; }
@@ -1537,7 +1559,7 @@
           <button class="lang-btn active" id="btn-ru" type="button" onclick="setLang('ru')">RU</button>
           <button class="lang-btn" id="btn-uz" type="button" onclick="setLang('uz')">O'Z</button>
         </div>
-        <a class="hdr-phone" href="tel:+998935584645" onclick="trackGoal('click_phone')">
+        <a class="hdr-phone" href="tel:+998935584645" onclick="trackGoal('click_phone')" aria-label="Позвонить: +998 93 558 46 45">
           📞 <span>+998 93 558 46 45</span>
         </a>
         <a class="btn-hdr" href="#simulator" data-i18n="hdr_cta">Рассчитать чистку</a>
@@ -1610,7 +1632,7 @@
       <div class="scrolly-slide" data-s="2">
         <div class="scrolly-kicker" data-i18n="sc2_k">Профессиональный подход</div>
         <h2 class="scrolly-big" data-i18n="sc2_h">Сифонка. Фильтры. <em>Точная химия.</em></h2>
-        <p class="scrolly-sub" data-i18n="sc2_p">Мастер Ойбек приезжает со своим оборудованием и сохраняет полезную микрофлору воды.</p>
+        <p class="scrolly-sub" data-i18n="sc2_p">Наш специалист приезжает со своим оборудованием и сохраняет полезную микрофлору воды.</p>
       </div>
 
       <div class="scrolly-slide" data-s="3">
@@ -1634,21 +1656,21 @@
     </div>
   </section>
 
-  <!-- 4. REAL CASE BEFORE / AFTER + KEY NUMBERS -->
+  <!-- 4. BEFORE / AFTER EXAMPLE (иллюстрации, не фото заказов) + KEY NUMBERS -->
   <section class="sec sec-ice" id="before-after">
     <div class="wrap">
       <div class="reveal">
-        <span class="kicker" data-i18n="ba_k">Реальная работа · Ташкент</span>
-        <h2 class="sec-h2" data-i18n="ba_h">Посмотрите разницу за 1 выезд</h2>
-        <p class="sec-lead" data-i18n="ba_sub">Потяните ползунок и переключите ракурс — без фильтров и обещаний на словах.</p>
+        <span class="kicker" data-i18n="ba_k">Как меняется аквариум за один выезд</span>
+        <h2 class="sec-h2" data-i18n="ba_h">Посмотрите разницу</h2>
+        <p class="sec-lead" data-i18n="ba_sub">Потяните ползунок и переключите ракурс. Изображения — иллюстрация результата.</p>
       </div>
 
       <div class="case-grid reveal">
         <div class="ba-frame">
-          <div class="ba-stage" id="case-stage" tabindex="0" role="slider" aria-label="Сравнение реального кейса До и После" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-            <img id="case-after" src="img/02-after-front.webp" alt="Чистка аквариума в Ташкенте — результат после выезда Аквасервис (Aqua Service)" decoding="async" />
+          <div class="ba-stage" id="case-stage" tabindex="0" role="slider" aria-label="Пример: аквариум до чистки и после чистки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <img id="case-after" src="img/02-after-front.webp" alt="Чистка аквариума в Ташкенте — пример: аквариум после чистки (иллюстрация), Аквасервис (Aqua Service)" decoding="async" />
             <div class="ba-before-clip" id="case-before-clip">
-              <img id="case-before" src="img/03-before-front.webp" alt="Загрязнённый аквариум до чистки — Аквасервис Ташкент" decoding="async" />
+              <img id="case-before" src="img/03-before-front.webp" alt="Чистка аквариума в Ташкенте — пример: аквариум до чистки (иллюстрация), Аквасервис (Aqua Service)" decoding="async" />
             </div>
             <button class="ba-pill l" type="button" onclick="animateCaseSplit(96)" data-i18n="bar_before">ДО</button>
             <button class="ba-pill r" type="button" onclick="animateCaseSplit(4)" data-i18n="bar_after">ПОСЛЕ</button>
@@ -1683,8 +1705,8 @@
   <!-- SEAMLESS MARQUEE -->
   <div class="marquee-wrap" aria-hidden="true">
     <div class="marquee-track">
-      <span><b>✦</b>Мирабад</span><span><b>✦</b>Юнусабад</span><span><b>✦</b>Яккасарай</span><span><b>✦</b>Мирзо-Улугбек</span><span><b>✦</b>Чиланзар</span><span><b>✦</b>Сергели</span><span><b>✦</b>Tashkent City</span><span><b>✦</b>Nest One</span><span><b>✦</b>Boulevard</span><span><b>✦</b>09:00–21:00 без выходных</span>
-      <span><b>✦</b>Мирабад</span><span><b>✦</b>Юнусабад</span><span><b>✦</b>Яккасарай</span><span><b>✦</b>Мирзо-Улугбек</span><span><b>✦</b>Чиланзар</span><span><b>✦</b>Сергели</span><span><b>✦</b>Tashkent City</span><span><b>✦</b>Nest One</span><span><b>✦</b>Boulevard</span><span><b>✦</b>09:00–21:00 без выходных</span>
+      <span><b>✦</b><span data-i18n="mq_d0">Мирабад</span></span><span><b>✦</b><span data-i18n="mq_d1">Юнусабад</span></span><span><b>✦</b><span data-i18n="mq_d2">Яккасарай</span></span><span><b>✦</b><span data-i18n="mq_d3">Мирзо-Улугбек</span></span><span><b>✦</b><span data-i18n="mq_d4">Чиланзар</span></span><span><b>✦</b><span data-i18n="mq_d5">Сергели</span></span><span><b>✦</b>Tashkent City</span><span><b>✦</b>Nest One</span><span><b>✦</b>Boulevard</span><span><b>✦</b><span data-i18n="mq_hours">09:00–21:00 без выходных</span></span>
+      <span><b>✦</b><span data-i18n="mq_d0">Мирабад</span></span><span><b>✦</b><span data-i18n="mq_d1">Юнусабад</span></span><span><b>✦</b><span data-i18n="mq_d2">Яккасарай</span></span><span><b>✦</b><span data-i18n="mq_d3">Мирзо-Улугбек</span></span><span><b>✦</b><span data-i18n="mq_d4">Чиланзар</span></span><span><b>✦</b><span data-i18n="mq_d5">Сергели</span></span><span><b>✦</b>Tashkent City</span><span><b>✦</b>Nest One</span><span><b>✦</b>Boulevard</span><span><b>✦</b><span data-i18n="mq_hours">09:00–21:00 без выходных</span></span>
     </div>
   </div>
 
@@ -1703,28 +1725,28 @@
       <div class="reveal">
         <span class="kicker" data-i18n="pr_k">Стандарт Aqua Service</span>
         <h2 class="sec-h2" data-i18n="pr_h">Как проходят 60 минут чистоты</h2>
-        <p class="sec-lead" data-i18n="pr_sub">Нажмите на любой этап — мастер привозит всё оборудование и нужную химию сам.</p>
+        <p class="sec-lead" data-i18n="pr_sub">Нажмите на любой этап — наш специалист привозит всё оборудование и нужную химию сам.</p>
       </div>
 
       <div class="timeline-bar reveal"><div class="timeline-fill" id="tl-fill"></div></div>
       <div class="timeline-steps reveal">
         <button class="t-step active" type="button" onclick="setTimeline(0, this)">
-          <div class="t-min">00 – 10 МИН</div>
+          <div class="t-min" data-i18n="t0_m">00 – 10 МИН</div>
           <div class="t-title" data-i18n="t0_h">Защита и диагностика</div>
           <p class="t-desc" data-i18n="t0_p">Бахилы, коврик под тумбу, осмотр рыб, проверка фильтра и параметров воды.</p>
         </button>
         <button class="t-step" type="button" onclick="setTimeline(1, this)">
-          <div class="t-min">10 – 35 МИН</div>
+          <div class="t-min" data-i18n="t1_m">10 – 35 МИН</div>
           <div class="t-title" data-i18n="t1_h">Стёкла и сифонка</div>
           <p class="t-desc" data-i18n="t1_p">Снимаем налёт без царапин, чистим декор и пылесосим грунт от ила.</p>
         </button>
         <button class="t-step" type="button" onclick="setTimeline(2, this)">
-          <div class="t-min">35 – 50 МИН</div>
+          <div class="t-min" data-i18n="t2_m">35 – 50 МИН</div>
           <div class="t-title" data-i18n="t2_h">Фильтр и подмена</div>
           <p class="t-desc" data-i18n="t2_p">Промываем губки строго в аквариумной воде и делаем мягкую подмену.</p>
         </button>
         <button class="t-step" type="button" onclick="setTimeline(3, this)">
-          <div class="t-min">50 – 60 МИН</div>
+          <div class="t-min" data-i18n="t3_m">50 – 60 МИН</div>
           <div class="t-title" data-i18n="t3_h">Химия и зеркальный блеск</div>
           <p class="t-desc" data-i18n="t3_p">Кондиционеры, стартовые бактерии, сухие стёкла снаружи и сухой пол.</p>
         </button>
@@ -1779,16 +1801,16 @@
       <div class="calc-panel reveal" id="calc-panel">
         <div class="calc-top-row">
           <div class="chip-lbl" style="margin:0;" data-i18n="c_vol_lbl">Объём аквариума</div>
-          <div class="calc-vol-val" id="vol-out">150 л</div>
+          <div class="calc-vol-val" id="vol-out">100 л</div>
         </div>
-        <input class="vol-range" id="vol-range" type="range" min="30" max="1000" step="10" value="150" oninput="updateCalc()" aria-label="Объём аквариума в литрах" />
+        <input class="vol-range" id="vol-range" type="range" min="30" max="1000" step="10" value="100" oninput="updateCalc()" aria-label="Объём аквариума в литрах" />
 
         <div class="chip-row-wrap">
           <div>
             <div class="chip-lbl" data-i18n="c_st_lbl">Состояние воды</div>
             <div class="chips" id="state-chips">
-              <button class="chip" type="button" data-add="0" data-lbl="плановая чистка" onclick="pickChip('state', this)" data-i18n="st0">Плановая</button>
-              <button class="chip active" type="button" data-add="50000" data-lbl="мутная/зелёная вода" onclick="pickChip('state', this)" data-i18n="st1">Мутная / зелёная</button>
+              <button class="chip active" type="button" data-add="0" data-lbl="плановая чистка" onclick="pickChip('state', this)" data-i18n="st0">Плановая</button>
+              <button class="chip" type="button" data-add="50000" data-lbl="мутная/зелёная вода" onclick="pickChip('state', this)" data-i18n="st1">Мутная / зелёная</button>
               <button class="chip" type="button" data-add="100000" data-lbl="сильно запущен / запах" onclick="pickChip('state', this)" data-i18n="st2">Запах / спасение</button>
             </div>
           </div>
@@ -1803,12 +1825,16 @@
 
         <div class="calc-footer">
           <div>
-            <div class="calc-price-big" id="calc-price">от 350 000 сум</div>
-            <div class="calc-price-note" data-i18n="calc_note">Точную цену мастер Ойбек подтвердит за 2 минуты по фото в Telegram</div>
+            <div class="calc-price-big" id="calc-price">от 300 000 сум</div>
+            <div class="calc-price-note calc-min-note" id="calc-min-note" data-i18n="calc_min" hidden>минимальный выезд — 300 000 сум</div>
+            <div class="calc-price-note" data-i18n="calc_note">Точную цену наш специалист подтвердит за 2 минуты по фото в Telegram</div>
           </div>
-          <a class="btn-teal" id="calc-tg-btn" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('calc_telegram')" data-i18n="calc_btn">
-            Отправить расчёт в Telegram →
-          </a>
+          <div class="calc-actions">
+            <a class="btn-teal" id="calc-tg-btn" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('calc_telegram')" data-i18n="calc_btn">
+              Отправить расчёт в Telegram →
+            </a>
+            <a class="btn-teal btn-call" href="tel:+998935584645" onclick="trackGoal('click_phone')" data-i18n="calc_call">📞 Позвонить</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1857,7 +1883,7 @@
             <div class="tier-price" data-i18n="p3_p">300 – 1 000+ литров</div>
             <ul class="tier-list">
               <li data-i18n="p3_l1">Удобный график (утро / вечер без гостей)</li>
-              <li data-i18n="p3_l2">Форма мастера и идеальный порядок в зале</li>
+              <li data-i18n="p3_l2">Форма специалиста и идеальный порядок в зале</li>
               <li data-i18n="p3_l3">Постоянный контроль оборудования и воды</li>
             </ul>
           </div>
@@ -1881,11 +1907,11 @@
         </details>
         <details class="faq-item">
           <summary data-i18n="q2_h">Нужно ли мне что-то покупать заранее?</summary>
-          <p data-i18n="q2_p">Ничего покупать не нужно. Мастер Ойбек привозит сифон, скребки, шланги, защитный коврик, бахилы и нужную аквариумную химию.</p>
+          <p data-i18n="q2_p">Ничего покупать не нужно. Наш специалист привозит сифон, скребки, шланги, защитный коврик, бахилы и нужную аквариумную химию.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="q3_h">Как узнать точную цену до приезда?</summary>
-          <p data-i18n="q3_p">Просто пришлите фото аквариума в Telegram на номер +998 93 558 46 45 — через 2 минуты назовём точную фиксированную сумму.</p>
+          <p><span data-i18n="q3_p1">Просто пришлите фото аквариума в Telegram на номер</span> <a href="tel:+998935584645" onclick="trackGoal('click_phone')">+998 93 558 46 45</a> <span data-i18n="q3_p2">— через 2 минуты назовём точную фиксированную сумму.</span></p>
         </details>
         <details class="faq-item">
           <summary data-i18n="q4_h">Выезжаете по всему Ташкенту и в выходные?</summary>
@@ -1913,17 +1939,17 @@
       <div class="eco-hub">
         <div>
           <div class="eco-title" data-i18n="eco_t">Единая экосистема Aqua Service</div>
-          <div class="eco-sub" data-i18n="eco_s">Наши официальные площадки и отзывы клиентов в Ташкенте</div>
+          <div class="eco-sub" data-i18n="eco_s">Наши официальные площадки в Ташкенте</div>
         </div>
         <div class="eco-pills">
-          <a class="eco-pill" href="https://yandex.ru/profile/44565822619" target="_blank" rel="noopener"><span class="eco-dot"></span><span data-i18n="eco_ym">Яндекс Карты · отзывы</span></a>
-          <a class="eco-pill" href="https://www.olx.uz/d/obyavlenie/chistka-akvariuma-i-obsluzhivanie-s-vyezdom-akvarium-tozalash-ID4xQuk.html" target="_blank" rel="noopener"><span class="eco-dot"></span><span data-i18n="eco_olx">OLX.uz · #1 в Ташкенте</span></a>
+          <a class="eco-pill" href="https://yandex.ru/profile/44565822619" target="_blank" rel="noopener"><span class="eco-dot"></span><span data-i18n="eco_ym">Яндекс Карты</span></a>
+          <a class="eco-pill" href="https://www.olx.uz/d/obyavlenie/chistka-akvariuma-i-obsluzhivanie-s-vyezdom-akvarium-tozalash-ID4xQuk.html" target="_blank" rel="noopener"><span class="eco-dot"></span><span data-i18n="eco_olx">OLX.uz · объявление</span></a>
           <a class="eco-pill" href="https://birbir.uz/ru/tashkent/cat/uslugi/ukhod-za-zhivotnymi/o/chistka-akvariuma-s-vyyezdom-akvarium-tozalash-358334894" target="_blank" rel="noopener"><span class="eco-dot"></span><span>BirBir.uz</span></a>
           <a class="eco-pill" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')"><span class="eco-dot"></span><span>Telegram</span></a>
         </div>
       </div>
       <div class="ftr-inner">
-        <div><strong style="color:#FFFFFF;">Аквасервис (Aqua Service) Ташкент</strong> · Мастер Ойбек · Ежедневно 09:00–21:00</div>
+        <div><strong style="color:#FFFFFF;">Аквасервис (Aqua Service) Ташкент</strong> · Ежедневно 09:00–21:00</div>
         <div class="ftr-links">
           <a href="tel:+998935584645" onclick="trackGoal('click_phone')">+998 93 558 46 45</a> ·
           <a href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')">Telegram</a> ·
@@ -1989,7 +2015,8 @@
 
     function animateHeroSplit(target, duration = 720, fromUser = false, onDone = null) {
       if (fromUser) cancelHeroIntro();
-      if (window.scrollY > 260) window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Наверх возвращаем только по действию человека (кнопки «До чистки» / «После»), вступление страницу не двигает
+      if (fromUser && window.scrollY > 260) window.scrollTo({ top: 0, behavior: 'smooth' });
       if (heroAnimRaf) cancelAnimationFrame(heroAnimRaf);
       const { minPct, maxPct } = getSplitBounds();
       const clampedTarget = Math.max(minPct, Math.min(maxPct, Number(target)));
@@ -2039,6 +2066,11 @@
       heroIntroTimer = setTimeout(() => {
         heroIntroTimer = null;
         if (heroUserInteracted) return;
+        // Пришли по ссылке с #якорем или страница уже прокручена: проход не показываем, оставляем только подсказку на ручке
+        if (location.hash || window.scrollY > 0) {
+          setHeroHint(true);
+          return;
+        }
         animateHeroSplit(getSplitBounds().maxPct, toRightMs, false, () => {
           if (heroUserInteracted) return;
           animateHeroSplit(getSplitBounds().minPct, toLeftMs, false, () => {
@@ -2076,7 +2108,7 @@
     toggleFab();
 
     /* ============================================================
-       3. REAL CASE BEFORE/AFTER SLIDER (3 ANGLES + PRELOAD + POINTER DRAG)
+       3. BEFORE/AFTER EXAMPLE SLIDER (3 ANGLES + PRELOAD + POINTER DRAG)
        ============================================================ */
     const ANGLES = [
       { before: 'img/03-before-front.webp', after: 'img/02-after-front.webp' },
@@ -2197,11 +2229,17 @@
     /* ============================================================
        5. 2-STEP SIMULATOR + UTM-TAGGED TELEGRAM HANDOFF
        ============================================================ */
+    const TG_URL = 'https://t.me/+998935584645';
+    const MIN_PRICE = 300000; // минимальный выезд, сум
     const params = new URLSearchParams(location.search);
-    const utmSource = params.get('utm_source') || 'site_v2';
+    // Метка источника: utm_source из адреса, иначе язык страницы — site_ru / site_uz.
+    // В метке остаются буквы (латиница и кириллица), цифры, «_», «.», «-», не больше 40 знаков; пробелы и прочие знаки убираем
+    const pageLang = document.documentElement.lang === 'uz' ? 'uz' : 'ru';
+    const utmSource = (params.get('utm_source') || '').replace(/[^\w\u0400-\u04FF.-]/g, '').slice(0, 40) || `site_${pageLang}`;
+    // Стартовое состояние калькулятора: 100 л, плановая чистка, разовый выезд = «от 300 000 сум»
     let selectedLoc = 'Квартира';
-    let stateAdd = 50000;
-    let stateLbl = 'мутная/зелёная вода';
+    let stateAdd = 0;
+    let stateLbl = 'плановая чистка';
     let freqMult = 1;
     let freqLbl = 'разовый выезд';
 
@@ -2238,14 +2276,35 @@
       else if (vol > 450 && vol <= 700) base = 550000;
       else if (vol > 700) base = 650000;
 
-      const total = Math.max(300000, Math.round(((base + stateAdd) * freqMult) / 10000) * 10000);
+      const calcPrice = Math.round(((base + stateAdd) * freqMult) / 10000) * 10000;
+      const total = Math.max(MIN_PRICE, calcPrice);
       const fmt = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       document.getElementById('calc-price').textContent = lang === 'uz' ? `${fmt} so'mdan` : `от ${fmt} сум`;
+      // Расчёт ниже минимального выезда (абонемент на малом объёме): честно показываем, почему цена не снизилась
+      document.getElementById('calc-min-note').hidden = calcPrice >= MIN_PRICE;
 
       const msg = encodeURIComponent(
-        `Здравствуйте, Ойбек! Нужна чистка аквариума (${selectedLoc}, ~${vol} л, ${stateLbl}, ${freqLbl}). Источник: ${utmSource}. Сейчас пришлю фото аквариума:`
+        `Здравствуйте! Нужна чистка аквариума (${selectedLoc}, ~${vol} л, ${stateLbl}, ${freqLbl}). Источник: ${utmSource}. Сейчас пришлю фото аквариума:`
       );
-      document.getElementById('calc-tg-btn').href = `https://t.me/+998935584645?text=${msg}`;
+      document.getElementById('calc-tg-btn').href = `${TG_URL}?text=${msg}`;
+    }
+
+    // Всем остальным ссылкам на Telegram (без готового текста) добавляем приветствие с меткой источника
+    function tagTelegramLinks() {
+      const msg = encodeURIComponent(
+        `Здравствуйте! Пишу с сайта aqua-service.uz (источник: ${utmSource}). Сейчас пришлю фото аквариума:`
+      );
+      document.querySelectorAll(`a[href^="${TG_URL}"]`).forEach(a => {
+        if (!a.href.includes('text=')) a.href = `${TG_URL}?text=${msg}`;
+      });
+    }
+
+    // Ссылка смены языка в подвале сохраняет метки из адреса (utm_source и другие)
+    function keepSearchOnLangLinks() {
+      if (!location.search) return;
+      document.querySelectorAll('a[hreflang]').forEach(a => {
+        a.href = a.getAttribute('href') + location.search;
+      });
     }
 
     /* ============================================================
@@ -2263,14 +2322,16 @@
         badge_before: 'До чистки', badge_after: 'После 60 мин',
         sc0_k: 'Что происходит с аквариумом', sc0_h: 'Вода мутнеет. Налёт. Запах.', sc0_p: 'Грунт заиливается, фильтр слабеет, а домашний уголок покоя перестаёт радовать.',
         sc1_k: 'Главная ошибка', sc1_h: 'Обычная мойка опасна для рыб.', sc1_p: 'Слив всей воды и промывка губок под краном убивают биобаланс — рыбы получают шок.',
-        sc2_k: 'Профессиональный подход', sc2_h: 'Сифонка. Фильтры. Точная химия.', sc2_p: 'Мастер Ойбек приезжает со своим оборудованием и сохраняет полезную микрофлору воды.',
+        sc2_k: 'Профессиональный подход', sc2_h: 'Сифонка. Фильтры. Точная химия.', sc2_p: 'Наш специалист приезжает со своим оборудованием и сохраняет полезную микрофлору воды.',
         sc3_k: 'Результат одного выезда', sc3_w: 'БИОБАЛАНС', sc3_p: 'Кристальная прозрачность и активные здоровые рыбы на недели вперёд.',
-        ba_k: 'Реальная работа · Ташкент', ba_h: 'Посмотрите разницу за 1 выезд', ba_sub: 'Потяните ползунок и переключите ракурс — без фильтров и обещаний на словах.',
+        ba_k: 'Как меняется аквариум за один выезд', ba_h: 'Посмотрите разницу', ba_sub: 'Потяните ползунок и переключите ракурс. Изображения — иллюстрация результата.',
         ang0: 'Прямой вид', ang1: 'Ракурс 3/4', ang2: 'Вид сверху',
+        mq_d0: 'Мирабад', mq_d1: 'Юнусабад', mq_d2: 'Яккасарай', mq_d3: 'Мирзо-Улугбек', mq_d4: 'Чиланзар', mq_d5: 'Сергели', mq_hours: '09:00–21:00 без выходных',
         k1_n: '60 минут', k1_p: 'Среднее время полной чистки с сифонкой и обслуживанием фильтра',
         k2_n: 'от 300 000 сум', k2_p: 'Прозрачная цена под ключ — без скрытых доплат на месте',
         k3_n: '0 капель', k3_p: 'Работаем с защитным ковриком, бахилами и своими шлангами',
-        pr_k: 'Стандарт Aqua Service', pr_h: 'Как проходят 60 минут чистоты', pr_sub: 'Нажмите на любой этап — мастер привозит всё оборудование и нужную химию сам.',
+        pr_k: 'Стандарт Aqua Service', pr_h: 'Как проходят 60 минут чистоты', pr_sub: 'Нажмите на любой этап — наш специалист привозит всё оборудование и нужную химию сам.',
+        t0_m: '00 – 10 МИН', t1_m: '10 – 35 МИН', t2_m: '35 – 50 МИН', t3_m: '50 – 60 МИН',
         t0_h: 'Защита и диагностика', t0_p: 'Бахилы, коврик под тумбу, осмотр рыб, проверка фильтра и параметров воды.',
         t1_h: 'Стёкла и сифонка', t1_p: 'Снимаем налёт без царапин, чистим декор и пылесосим грунт от ила.',
         t2_h: 'Фильтр и подмена', t2_p: 'Промываем губки строго в аквариумной воде и делаем мягкую подмену.',
@@ -2282,20 +2343,21 @@
         c_vol_lbl: 'Объём аквариума', c_st_lbl: 'Состояние воды', c_fr_lbl: 'Формат',
         st0: 'Плановая', st1: 'Мутная / зелёная', st2: 'Запах / спасение',
         fr0: 'Разовый выезд', fr1: 'Абонемент −15%',
-        calc_note: 'Точную цену мастер Ойбек подтвердит за 2 минуты по фото в Telegram',
-        calc_btn: 'Отправить расчёт в Telegram →',
+        calc_min: 'минимальный выезд — 300 000 сум',
+        calc_note: 'Точную цену наш специалист подтвердит за 2 минуты по фото в Telegram',
+        calc_btn: 'Отправить расчёт в Telegram →', calc_call: '📞 Позвонить',
         tr_k: 'Для любого аквариума и бюджета', tr_h: 'Выберите свой формат ухода',
         p1_t: 'Домашний', p1_h: 'Разовый выезд', p1_p: 'от 300 000 сум', p1_l1: 'Полная чистка стёкол и декора', p1_l2: 'Сифонка грунта и мягкая подмена', p1_l3: 'Промывка фильтра и подбор химии',
         p2_t: 'Популярный · Выгоднее −15%', p2_h: 'Абонемент чистоты', p2_p: '1–2 визита в месяц', p2_l1: 'Вода не успевает помутнеть никогда', p2_l2: 'Приоритетный выезд и контроль рыб', p2_l3: 'Скидка −15% на каждый плановый визит',
-        p3_t: 'Офисы · Рестораны · Клиники', p3_h: 'Премиум / B2B', p3_p: '300 – 1 000+ литров', p3_l1: 'Удобный график (утро / вечер без гостей)', p3_l2: 'Форма мастера и идеальный порядок в зале', p3_l3: 'Постоянный контроль оборудования и воды',
+        p3_t: 'Офисы · Рестораны · Клиники', p3_h: 'Премиум / B2B', p3_p: '300 – 1 000+ литров', p3_l1: 'Удобный график (утро / вечер без гостей)', p3_l2: 'Форма специалиста и идеальный порядок в зале', p3_l3: 'Постоянный контроль оборудования и воды',
         tier_btn: 'Рассчитать', tier_btn2: 'Выбрать абонемент', tier_btn3: 'Запросить B2B-расчёт',
         faq_k: 'Коротко о главном', faq_h: 'Частые вопросы',
         q1_h: 'Рыбы точно не пострадают во время чистки?', q1_p: 'Да. Мы не сливаем воду полностью и не моем фильтр под хлорированной водой — сохраняем биобаланс, выравниваем температуру и добавляем проверенный кондиционер.',
-        q2_h: 'Нужно ли мне что-то покупать заранее?', q2_p: 'Ничего покупать не нужно. Мастер Ойбек привозит сифон, скребки, шланги, защитный коврик, бахилы и нужную аквариумную химию.',
-        q3_h: 'Как узнать точную цену до приезда?', q3_p: 'Просто пришлите фото аквариума в Telegram на номер +998 93 558 46 45 — через 2 минуты назовём точную фиксированную сумму.',
+        q2_h: 'Нужно ли мне что-то покупать заранее?', q2_p: 'Ничего покупать не нужно. Наш специалист привозит сифон, скребки, шланги, защитный коврик, бахилы и нужную аквариумную химию.',
+        q3_h: 'Как узнать точную цену до приезда?', q3_p1: 'Просто пришлите фото аквариума в Telegram на номер', q3_p2: '— через 2 минуты назовём точную фиксированную сумму.',
         q4_h: 'Выезжаете по всему Ташкенту и в выходные?', q4_p: 'Да, работаем ежедневно с 09:00 до 21:00 во всех районах Ташкента, возможен срочный выезд в день обращения.',
         end_k: 'Аквасервис · Aqua Service · Ташкент', end_h: 'Готовы вернуть аквариуму кристальную воду?', end_p: 'Пришлите фото в Telegram — за 2 минуты подскажем решение и точную цену.', end_tg: '✈ Оценить по фото в Telegram',
-        eco_t: 'Единая экосистема Aqua Service', eco_s: 'Наши официальные площадки и отзывы клиентов в Ташкенте', eco_ym: 'Яндекс Карты · отзывы', eco_olx: 'OLX.uz · #1 в Ташкенте',
+        eco_t: 'Единая экосистема Aqua Service', eco_s: 'Наши официальные площадки в Ташкенте', eco_ym: 'Яндекс Карты', eco_olx: 'OLX.uz · объявление',
         fab_t: 'Рассчитать чистку', fab_s: '1 минута · от 300 000 сум',
         mob_call: '📞 Позвонить', mob_tg: '✈ Фото в Telegram'
       },
@@ -2310,14 +2372,16 @@
         badge_before: 'Tozalashdan oldin', badge_after: '60 daqiqadan keyin',
         sc0_k: 'Akvariumda nima sodir bo\'ladi', sc0_h: 'Suv loyqalanadi. Qatlam. Hid.', sc0_p: 'Grunt ifloslanadi, filtr kuchsizlanadi va akvarium chiroyini yo\'qotadi.',
         sc1_k: 'Asosiy xato', sc1_h: 'Oddiy yuvish baliqlar uchun xavfli.', sc1_p: 'Suvni to\'liq almashtirish foydali bakteriyalarni yo\'qotadi va baliqlarga zarar yetkazadi.',
-        sc2_k: 'Professional yondashuv', sc2_h: 'Sifonka. Filtrlar. Aniq kimyo.', sc2_p: 'Usta Oybek o\'z asbob-uskunalari bilan kelib, suv biobalansini saqlab ishlaydi.',
+        sc2_k: 'Professional yondashuv', sc2_h: 'Sifonka. Filtrlar. Aniq kimyo.', sc2_p: 'Mutaxassisimiz o\'z asbob-uskunalari bilan kelib, suv biobalansini saqlab ishlaydi.',
         sc3_k: '1 ta tashrif natijasi', sc3_w: 'BIOBALANS', sc3_p: 'Haftalar davomida kristall tiniq suv va faol sog\'lom baliqlar.',
-        ba_k: 'Haqiqiy natija · Toshkent', ba_h: '1 marta tozalash farqini ko\'ring', ba_sub: 'Chiziqni chapga-o\'ngga suring va rakursni almashtiring.',
+        ba_k: 'Bir tashrifda akvarium qanday o\'zgaradi', ba_h: 'Farqni ko\'ring', ba_sub: 'Chiziqni chapga-o\'ngga suring va rakursni almashtiring. Rasmlar — natija namunasi (illyustratsiya).',
         ang0: 'Old ko\'rinish', ang1: 'Yon rakurs', ang2: 'Yuqoridan',
+        mq_d0: 'Mirobod', mq_d1: 'Yunusobod', mq_d2: 'Yakkasaroy', mq_d3: 'Mirzo Ulug\'bek', mq_d4: 'Chilonzor', mq_d5: 'Sergeli', mq_hours: '09:00–21:00 dam olish kunlarisiz',
         k1_n: '60 daqiqa', k1_p: 'Sifonka va filtr xizmati bilan to\'liq tozalashning o\'rtacha vaqti',
         k2_n: '300 000 so\'mdan', k2_p: 'Ochiq va aniq narx — yashirin qo\'shimchalarsiz',
         k3_n: '0 tomchi', k3_p: 'Himoya gilamchasi, baxila va o\'z shlanglarimiz bilan ishlaymiz',
-        pr_k: 'Aqua Service standarti', pr_h: '60 daqiqalik tozalash bosqichlari', pr_sub: 'Har bir bosqichni bosing — usta barcha jihoz va vositalarni o\'zi olib keladi.',
+        pr_k: 'Aqua Service standarti', pr_h: '60 daqiqalik tozalash bosqichlari', pr_sub: 'Har bir bosqichni bosing — mutaxassisimiz barcha jihoz va vositalarni o\'zi olib keladi.',
+        t0_m: '00 – 10 DAQ', t1_m: '10 – 35 DAQ', t2_m: '35 – 50 DAQ', t3_m: '50 – 60 DAQ',
         t0_h: 'Himoya va diagnostika', t0_p: 'Baxila, gilamcha, baliqlar holati, filtr va suv parametrlarini tekshirish.',
         t1_h: 'Oyna va grunt sifonkasi', t1_p: 'Qirmasdan qatlamni olish, dekor tozalash va tubdagi loyqani tortish.',
         t2_h: 'Filtr va suv almashtirish', t2_p: 'Gubkalarni akvarium suvida yuvib, harorat nazorati bilan suv yangilash.',
@@ -2329,8 +2393,9 @@
         c_vol_lbl: 'Akvarium hajmi', c_st_lbl: 'Suv holati', c_fr_lbl: 'Xizmat turi',
         st0: 'Rejali', st1: 'Loyqa / yashil', st2: 'Hid / qutqarish',
         fr0: 'Bir martalik', fr1: 'Abonement −15%',
-        calc_note: 'Aniq narxni usta Oybek Telegramdagi rasm orqali 2 daqiqada aytadi',
-        calc_btn: 'Hisobni Telegramga yuborish →',
+        calc_min: 'minimal chiqish — 300 000 so\'m',
+        calc_note: 'Aniq narxni mutaxassisimiz Telegramdagi rasm orqali 2 daqiqada aytadi',
+        calc_btn: 'Hisobni Telegramga yuborish →', calc_call: '📞 Qo\'ng\'iroq qilish',
         tr_k: 'Har qanday akvarium va byudjet uchun', tr_h: 'Parvarish formatini tanlang',
         p1_t: 'Uy uchun', p1_h: 'Bir martalik tashrif', p1_p: '300 000 so\'mdan', p1_l1: 'Oyna va dekorlarni chuqur tozalash', p1_l2: 'Grunt sifonkasi va xavfsiz suv almashtirish', p1_l3: 'Filtr yuvish va kerakli vositalar',
         p2_t: 'Ommabop · −15% foyda', p2_h: 'Tozalik abonementi', p2_p: 'Oyiga 1–2 tashrif', p2_l1: 'Suv hech qachon loyqalanmaydi', p2_l2: 'Ustuvor tashrif va baliqlar nazorati', p2_l3: 'Har bir rejali tashrifga −15% chegirma',
@@ -2338,11 +2403,11 @@
         tier_btn: 'Hisoblash', tier_btn2: 'Abonement tanlash', tier_btn3: 'B2B narx so\'rash',
         faq_k: 'Eng muhim savollar', faq_h: 'Ko\'p beriladigan savollar',
         q1_h: 'Tozalash paytida baliqlar zarar ko\'rmaydimi?', q1_p: 'Yo\'q. Suvni to\'liq to\'kmaymiz va filtrni xlorli suvda yuvmaymiz — biobalans va harorat to\'liq saqlanadi.',
-        q2_h: 'Oldindan biror narsa sotib olish kerakmi?', q2_p: 'Hech narsa kerak emas. Usta Oybek barcha asbob-uskuna, gilamcha va kimyoviy vositalarni o\'zi olib keladi.',
-        q3_h: 'Aniq narxni qanday bilsam bo\'ladi?', q3_p: 'Akvarium rasmini +998 93 558 46 45 Telegramiga yuboring — 2 daqiqada aniq narxni aytamiz.',
+        q2_h: 'Oldindan biror narsa sotib olish kerakmi?', q2_p: 'Hech narsa kerak emas. Mutaxassisimiz barcha asbob-uskuna, gilamcha va kimyoviy vositalarni o\'zi olib keladi.',
+        q3_h: 'Aniq narxni qanday bilsam bo\'ladi?', q3_p1: 'Akvarium rasmini', q3_p2: 'Telegramiga yuboring — 2 daqiqada aniq narxni aytamiz.',
         q4_h: 'Toshkent bo\'ylab dam olish kunlari ham ishlaysizmi?', q4_p: 'Ha, har kuni 09:00 dan 21:00 gacha Toshkentning barcha tumanlariga boramiz.',
         end_k: 'Akvaservis · Aqua Service · Toshkent', end_h: 'Akvariumingizni yana tiniq qilishga tayyormisiz?', end_p: 'Telegramga rasm yuboring — 2 daqiqada yechim va aniq narxni aytamiz.', end_tg: '✈ Telegramda rasm orqali baholash',
-        eco_t: 'Aqua Service yagona ekotizimi', eco_s: 'Toshkentdagi rasmiy sahifalarimiz va mijozlar fikrlari', eco_ym: 'Yandex Xaritalar · fikrlar', eco_olx: 'OLX.uz · Toshkentda #1',
+        eco_t: 'Aqua Service yagona ekotizimi', eco_s: 'Toshkentdagi rasmiy sahifalarimiz', eco_ym: 'Yandex Xaritalar', eco_olx: 'OLX.uz · e\'lon',
         fab_t: 'Narxni bilish', fab_s: '1 daqiqa · 300 000 so\'mdan',
         mob_call: '📞 Qo\'ng\'iroq', mob_tg: '✈ Telegramga rasm'
       }
@@ -2361,6 +2426,8 @@
     }
 
     updateCalc();
+    tagTelegramLinks();
+    keepSearchOnLangLinks();
   </script>
 </body>
 </html>
