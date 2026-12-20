@@ -71,7 +71,9 @@
           "https://www.olx.uz/d/obyavlenie/chistka-akvariuma-i-obsluzhivanie-s-vyezdom-akvarium-tozalash-ID4xQuk.html",
           "https://www.olx.uz/d/obyavlenie/obsluzhivanie-akvariumov-dlya-ofisov-i-restoranov-akvarium-xizmati-ID4xWgd.html",
           "https://birbir.uz/ru/tashkent/cat/uslugi/ukhod-za-zhivotnymi/o/chistka-akvariuma-s-vyyezdom-akvarium-tozalash-358334894",
-          "https://t.me/+998935584645"
+          "https://t.me/+998935584645",
+          "https://t.me/aqua_service_uz",
+          "https://www.instagram.com/aqua_service.uz/"
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
@@ -229,6 +231,8 @@
       display: inline-flex;
       align-items: center;
       gap: 11px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
     .brand-mark {
       width: 42px;
@@ -273,8 +277,9 @@
     .hdr-nav {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 14px;
+      gap: 18px;
+      font-size: 13.5px;
+      white-space: nowrap;
       font-weight: 400;
       color: #36454F;
     }
@@ -329,7 +334,7 @@
       white-space: nowrap;
     }
     .btn-hdr:hover { background: var(--teal-dark); box-shadow: 0 6px 18px rgba(0, 119, 156, 0.28); }
-    @media (max-width: 980px) { .hdr-nav { display: none; } }
+    @media (max-width: 1180px) { .hdr-nav { display: none; } }
     @media (max-width: 640px) {
       .hdr-phone span { display: none; }
       /* Значок трубки: невидимая зона нажатия 44×44 px, ширина шапки при этом не меняется */
@@ -808,6 +813,22 @@
       color: var(--ink-muted);
     }
     .sec-eco .sec-lead, .sec-ocean .sec-lead { color: rgba(255,255,255,0.78); }
+
+    /* Карточка-приглашение в путеводитель /akvarium/: шкала глубины слева, как на самой странице */
+    .gt-sec { padding-top: 0; background: var(--light-ice); }
+    .gt-card { position: relative; display: grid; grid-template-columns: 14px 1fr; gap: 22px; padding: 30px 26px; border-radius: 26px; overflow: hidden;
+      background: linear-gradient(135deg, #00779C 0%, #03283B 55%, #06140F 100%); color: #FFFFFF; box-shadow: 0 22px 50px rgba(3, 40, 59, 0.28);
+      transition: transform 0.25s, box-shadow 0.25s; }
+    .gt-card:hover { transform: translateY(-3px); box-shadow: 0 28px 60px rgba(3, 40, 59, 0.36); }
+    .gt-depth { position: relative; width: 6px; margin-left: 4px; border-radius: 6px; background: linear-gradient(180deg, #7FDCF5, #00B2E0 40%, #00779C 75%, #22C55E); }
+    .gt-depth i { position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #03283B; border: 2px solid #7FDCF5; }
+    .gt-depth i:nth-child(1) { top: 4%; } .gt-depth i:nth-child(2) { top: 26%; } .gt-depth i:nth-child(3) { top: 48%; } .gt-depth i:nth-child(4) { top: 70%; } .gt-depth i:nth-child(5) { top: 92%; border-color: #22C55E; }
+    .gt-card .kicker { color: var(--cyan-soft); }
+    .gt-card .sec-h2 { max-width: 640px; }
+    .gt-card p { margin: 0 0 16px; max-width: 620px; color: rgba(255, 255, 255, 0.84); font-weight: 300; }
+    .gt-meta { display: inline-flex; align-items: center; gap: 8px; margin: 0 18px 18px 0; font-size: 13px; font-weight: 600; color: var(--cyan-soft); }
+    .gt-meta::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2); }
+    .gt-card .btn-teal { pointer-events: none; }
 
     .reveal {
       opacity: 0;
@@ -1320,6 +1341,10 @@
       border-top: 1px solid rgba(255, 255, 255, 0.12); }
     .lst-price { font-size: 14px; font-weight: 700; color: var(--cyan-soft); }
     .lst-go { font-size: 13px; font-weight: 600; color: #FFFFFF; white-space: nowrap; }
+    /* Канал компании — во всю ширину ряда: на компьютере не висит пятой карточкой в одиночку */
+    .lst-card-wide { grid-column: 1 / -1; min-height: 0; }
+    /* Две соцсети (Telegram-канал и Instagram) на широком экране — по половине ряда */
+    @media (min-width: 1000px) { .lst-card-wide { grid-column: span 2; } }
     .eco-hub {
       padding-bottom: 24px;
       margin-bottom: 22px;
@@ -1567,6 +1592,7 @@
         <a href="#simulator" data-i18n="nav_calc">Kalkulyator</a>
         <a href="#tiers" data-i18n="nav_tiers">Tariflar</a>
         <a href="#faq" data-i18n="nav_faq">Savollar</a>
+        <a href="/uz/akvarium/" data-i18n="nav_guide">Qo&#x27;llanma</a>
       </nav>
 
       <div class="hdr-right">
@@ -1930,13 +1956,29 @@
     </div>
   </section>
 
+  <!-- 9b. ПРИГЛАШЕНИЕ В ПУТЕВОДИТЕЛЬ /akvarium/ -->
+  <section class="sec gt-sec" id="guide">
+    <div class="wrap">
+      <a class="gt-card reveal" href="/uz/akvarium/">
+        <span class="gt-depth" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <div>
+          <span class="kicker" data-i18n="gt_k">Akvaservis qo&#x27;llanmasi</span>
+          <h2 class="sec-h2" data-i18n="gt_h">Akvariumingiz suvi ostida nima bo&#x27;lyapti</h2>
+          <p data-i18n="gt_p">Baliqlar haqida qiziqarli faktlar, suv va filtr parvarishi, Toshkent jaziramasi va elektr o&#x27;chishi, ko&#x27;p uchraydigan xatolar — va qachon o&#x27;zingiz uddalaysiz, qachon mutaxassis chaqirgan ma&#x27;qul, degan halol javob.</p>
+          <span class="gt-meta" data-i18n="gt_meta">5 daraja · taxminan 6 daqiqa</span>
+          <span class="btn-teal" data-i18n="gt_btn">Sho&#x27;ng&#x27;ishni boshlash →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
   <!-- 10. FINAL DEEP OCEAN CTA -->
   <section class="sec sec-white" id="listings">
     <div class="wrap">
       <div class="reveal">
         <span class="kicker" data-i18n="ls_k">Toshkentdagi sahifalarimiz</span>
-        <h2 class="sec-h2" data-i18n="ls_h">E&#x27;lonlarimiz va xaritadagi sahifamiz</h2>
-        <p class="lst-sub" data-i18n="ls_s">Bitta kompaniya — hamma joyda bir xil narx va shartlar: sayt, OLX, BirBir va Yandex Xaritalar.</p>
+        <h2 class="sec-h2" data-i18n="ls_h">E&#x27;lonlarimiz, xarita va ijtimoiy tarmoqlar</h2>
+        <p class="lst-sub" data-i18n="ls_s">Bitta kompaniya — hamma joyda bir xil narx va shartlar: sayt, OLX, BirBir, Yandex Xaritalar, Telegram-kanal va Instagram.</p>
       </div>
       <div class="lst-grid reveal">
         <a class="lst-card" href="https://www.olx.uz/d/obyavlenie/chistka-akvariuma-i-obsluzhivanie-s-vyezdom-akvarium-tozalash-ID4xQuk.html" target="_blank" rel="noopener">
@@ -1962,6 +2004,18 @@
           <span class="lst-name" data-i18n="ls5_n">Akvaservis xaritada</span>
           <span class="lst-meta" data-i18n="ls5_m">Yo&#x27;nalish va sharhlar</span>
           <span class="lst-foot"><span class="lst-price" data-i18n="ls5_p">09:00–21:00</span><span class="lst-go" data-i18n="ls_go">Ochish →</span></span>
+        </a>
+        <a class="lst-card lst-card-wide" href="https://t.me/aqua_service_uz" target="_blank" rel="noopener">
+          <span class="lst-badge" data-i18n="ls6_b">Telegram-kanal</span>
+          <span class="lst-name" data-i18n="ls6_n">Akvaservis kanali</span>
+          <span class="lst-meta" data-i18n="ls6_m">Akvarium parvarishi bo&#x27;yicha maslahatlar va xizmatlarimiz</span>
+          <span class="lst-foot"><span class="lst-price">@aqua_service_uz</span><span class="lst-go" data-i18n="ls6_go">Obuna bo&#x27;lish →</span></span>
+        </a>
+<a class="lst-card lst-card-wide" href="https://www.instagram.com/aqua_service.uz/" target="_blank" rel="noopener">
+          <span class="lst-badge">Instagram</span>
+          <span class="lst-name" data-i18n="ls7_n">Akvaservis Instagramda</span>
+          <span class="lst-meta" data-i18n="ls7_m">Parvarish bo&#x27;yicha maslahatlar, xizmatlar va Direct orqali javoblar</span>
+          <span class="lst-foot"><span class="lst-price">@aqua_service.uz</span><span class="lst-go" data-i18n="ls_go">Ochish →</span></span>
         </a>
       </div>
     </div>
@@ -1991,6 +2045,8 @@
           <a class="eco-pill" href="https://www.olx.uz/d/obyavlenie/chistka-akvariuma-i-obsluzhivanie-s-vyezdom-akvarium-tozalash-ID4xQuk.html" target="_blank" rel="noopener"><span class="eco-dot"></span><span data-i18n="eco_olx">OLX.uz · e&#x27;lon</span></a>
           <a class="eco-pill" href="https://www.olx.uz/d/obyavlenie/obsluzhivanie-akvariumov-dlya-ofisov-i-restoranov-akvarium-xizmati-ID4xWgd.html" target="_blank" rel="noopener"><span class="eco-dot"></span><span data-i18n="eco_olx_b2b">OLX.uz · biznes uchun</span></a>
           <a class="eco-pill" href="https://birbir.uz/ru/tashkent/cat/uslugi/ukhod-za-zhivotnymi/o/chistka-akvariuma-s-vyyezdom-akvarium-tozalash-358334894" target="_blank" rel="noopener"><span class="eco-dot"></span><span>BirBir.uz</span></a>
+          <a class="eco-pill" href="https://t.me/aqua_service_uz" target="_blank" rel="noopener"><span class="eco-dot"></span><span data-i18n="eco_tgc">Telegram-kanal</span></a>
+          <a class="eco-pill" href="https://www.instagram.com/aqua_service.uz/" target="_blank" rel="noopener"><span class="eco-dot"></span><span>Instagram</span></a>
           <a class="eco-pill" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')"><span class="eco-dot"></span><span>Telegram</span></a>
         </div>
       </div>
@@ -2000,6 +2056,7 @@
           <a href="tel:+998935584645" onclick="trackGoal('click_phone')">+998 93 558 46 45</a> ·
           <a href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')">Telegram</a> ·
           <a href="https://yandex.ru/profile/44565822619" target="_blank" rel="noopener">Yandex Xaritalar</a> ·
+          <a href="/uz/akvarium/" data-i18n="nav_guide">Qo&#x27;llanma</a> ·
           <a href="/" hreflang="ru">По-русски</a>
         </div>
       </div>
@@ -2359,7 +2416,7 @@
     const DICT = {
       ru: {
         bar_before: 'ДО', bar_before_h: '· мутная вода', bar_after: 'ПОСЛЕ', bar_after_h: 'кристалл ·',
-        nav_ba: 'До / После', nav_proc: '60 минут', nav_calc: 'Калькулятор', nav_tiers: 'Форматы', nav_faq: 'Вопросы',
+        nav_ba: 'До / После', nav_proc: '60 минут', nav_calc: 'Калькулятор', nav_tiers: 'Форматы', nav_faq: 'Вопросы', nav_guide: 'Путеводитель', gt_k: 'Путеводитель Аквасервиса', gt_h: 'Что происходит под водой вашего аквариума', gt_p: 'Удивительные факты о рыбах, уход за водой и фильтром, ташкентская жара и отключения света, частые ошибки — и честный ответ, когда справитесь сами, а когда спокойнее позвать специалиста.', gt_meta: '5 уровней · около 6 минут', gt_btn: 'Начать погружение →',
         hdr_cta: 'Рассчитать чистку',
         hero_eye: 'Аквасервис · Выездная чистка и обслуживание аквариумов в Ташкенте',
         h1_top: 'Вернём живую', h1_green: 'ЧИСТОТУ', h1_bot: 'вашему аквариуму',
@@ -2403,14 +2460,14 @@
         q3_h: 'Как узнать точную цену до приезда?', q3_p1: 'Просто пришлите фото аквариума в Telegram на номер', q3_p2: '— через 2 минуты назовём точную фиксированную сумму.',
         q4_h: 'Выезжаете по всему Ташкенту и в выходные?', q4_p: 'Да, работаем ежедневно с 09:00 до 21:00 во всех районах Ташкента, возможен срочный выезд в день обращения.',
         end_k: 'Аквасервис · Aqua Service · Ташкент', end_h: 'Готовы вернуть аквариуму кристальную воду?', end_p: 'Пришлите фото в Telegram — за 2 минуты подскажем решение и точную цену.', end_tg: '✈ Оценить по фото в Telegram',
-        ls_k: 'Мы на площадках Ташкента', ls_h: 'Наши объявления и карточка на карте', ls_s: 'Одна компания — одни цены и условия везде: сайт, OLX, BirBir и Яндекс Карты.', ls_go: 'Открыть →', ls1_n: 'Чистка аквариума с выездом', ls1_m: 'Дом и квартира', ls_p300: 'от 300 000 сум', ls2_n: 'Обслуживание аквариумов для бизнеса', ls2_m: 'Офисы, кафе, рестораны, клиники', ls2_p: 'по графику', ls3_n: 'Запуск аквариума под ключ', ls3_m: 'Новый аквариум или перезапуск', ls4_m: 'Объявление на BirBir', ls5_n: 'Аквасервис на карте', ls5_m: 'Маршрут и отзывы', ls5_p: '09:00–21:00', eco_olx_b2b: 'OLX.uz · для бизнеса', eco_olx_launch: 'OLX.uz · запуск',
+        ls_k: 'Мы на площадках Ташкента', ls_h: 'Наши объявления, карта и соцсети', ls_s: 'Одна компания — одни цены и условия везде: сайт, OLX, BirBir, Яндекс Карты, Telegram-канал и Instagram.', ls_go: 'Открыть →', ls1_n: 'Чистка аквариума с выездом', ls1_m: 'Дом и квартира', ls_p300: 'от 300 000 сум', ls2_n: 'Обслуживание аквариумов для бизнеса', ls2_m: 'Офисы, кафе, рестораны, клиники', ls2_p: 'по графику', ls3_n: 'Запуск аквариума под ключ', ls3_m: 'Новый аквариум или перезапуск', ls4_m: 'Объявление на BirBir', ls5_n: 'Аквасервис на карте', ls5_m: 'Маршрут и отзывы', ls5_p: '09:00–21:00', eco_olx_b2b: 'OLX.uz · для бизнеса', eco_olx_launch: 'OLX.uz · запуск', ls6_b: 'Telegram-канал', ls6_n: 'Канал Аквасервиса', ls6_m: 'Советы по уходу за аквариумом и наши услуги', ls6_go: 'Подписаться →', eco_tgc: 'Telegram-канал', ls7_n: 'Аквасервис в Instagram', ls7_m: 'Советы по уходу, услуги и ответы в Direct',
         eco_t: 'Единая экосистема Aqua Service', eco_s: 'Наши официальные площадки в Ташкенте', eco_ym: 'Яндекс Карты', eco_olx: 'OLX.uz · объявление',
         fab_t: 'Рассчитать чистку', fab_s: '1 минута · от 300 000 сум',
         mob_call: '📞 Позвонить', mob_tg: '✈ Фото в Telegram'
       },
       uz: {
         bar_before: 'OLDIN', bar_before_h: '· loyqa suv', bar_after: 'KEYIN', bar_after_h: 'kristall ·',
-        nav_ba: 'Oldin / Keyin', nav_proc: '60 daqiqa', nav_calc: 'Kalkulyator', nav_tiers: 'Tariflar', nav_faq: 'Savollar',
+        nav_ba: 'Oldin / Keyin', nav_proc: '60 daqiqa', nav_calc: 'Kalkulyator', nav_tiers: 'Tariflar', nav_faq: 'Savollar', nav_guide: 'Qo\'llanma', gt_k: 'Akvaservis qo\'llanmasi', gt_h: 'Akvariumingiz suvi ostida nima bo\'lyapti', gt_p: 'Baliqlar haqida qiziqarli faktlar, suv va filtr parvarishi, Toshkent jaziramasi va elektr o\'chishi, ko\'p uchraydigan xatolar — va qachon o\'zingiz uddalaysiz, qachon mutaxassis chaqirgan ma\'qul, degan halol javob.', gt_meta: '5 daraja · taxminan 6 daqiqa', gt_btn: 'Sho\'ng\'ishni boshlash →',
         hdr_cta: 'Narxni bilish',
         hero_eye: 'Akvaservis · Toshkent bo\'ylab akvarium tozalash va professional parvarish',
         h1_top: 'Akvariumingizga jonli', h1_green: 'TINIQLIK', h1_bot: 'qaytaramiz',
@@ -2454,7 +2511,7 @@
         q3_h: 'Aniq narxni qanday bilsam bo\'ladi?', q3_p1: 'Akvarium rasmini', q3_p2: 'Telegramiga yuboring — 2 daqiqada aniq narxni aytamiz.',
         q4_h: 'Toshkent bo\'ylab dam olish kunlari ham ishlaysizmi?', q4_p: 'Ha, har kuni 09:00 dan 21:00 gacha Toshkentning barcha tumanlariga boramiz.',
         end_k: 'Akvaservis · Aqua Service · Toshkent', end_h: 'Akvariumingizni yana tiniq qilishga tayyormisiz?', end_p: 'Telegramga rasm yuboring — 2 daqiqada yechim va aniq narxni aytamiz.', end_tg: '✈ Telegramda rasm orqali baholash',
-        ls_k: 'Toshkentdagi sahifalarimiz', ls_h: 'E\'lonlarimiz va xaritadagi sahifamiz', ls_s: 'Bitta kompaniya — hamma joyda bir xil narx va shartlar: sayt, OLX, BirBir va Yandex Xaritalar.', ls_go: 'Ochish →', ls1_n: 'Akvarium tozalash — uyga chiqish', ls1_m: 'Uy va kvartira', ls_p300: '300 000 so\'mdan', ls2_n: 'Biznes uchun akvarium xizmati', ls2_m: 'Ofis, kafe, restoran, klinika', ls2_p: 'jadval bo\'yicha', ls3_n: 'Akvariumni ishga tushirish', ls3_m: 'Yangi akvarium yoki qayta ishga tushirish', ls4_m: 'BirBir\'dagi e\'lon', ls5_n: 'Akvaservis xaritada', ls5_m: 'Yo\'nalish va sharhlar', ls5_p: '09:00–21:00', eco_olx_b2b: 'OLX.uz · biznes uchun', eco_olx_launch: 'OLX.uz · ishga tushirish',
+        ls_k: 'Toshkentdagi sahifalarimiz', ls_h: 'E\'lonlarimiz, xarita va ijtimoiy tarmoqlar', ls_s: 'Bitta kompaniya — hamma joyda bir xil narx va shartlar: sayt, OLX, BirBir, Yandex Xaritalar, Telegram-kanal va Instagram.', ls_go: 'Ochish →', ls1_n: 'Akvarium tozalash — uyga chiqish', ls1_m: 'Uy va kvartira', ls_p300: '300 000 so\'mdan', ls2_n: 'Biznes uchun akvarium xizmati', ls2_m: 'Ofis, kafe, restoran, klinika', ls2_p: 'jadval bo\'yicha', ls3_n: 'Akvariumni ishga tushirish', ls3_m: 'Yangi akvarium yoki qayta ishga tushirish', ls4_m: 'BirBir\'dagi e\'lon', ls5_n: 'Akvaservis xaritada', ls5_m: 'Yo\'nalish va sharhlar', ls5_p: '09:00–21:00', eco_olx_b2b: 'OLX.uz · biznes uchun', eco_olx_launch: 'OLX.uz · ishga tushirish', ls6_b: 'Telegram-kanal', ls6_n: 'Akvaservis kanali', ls6_m: 'Akvarium parvarishi bo\'yicha maslahatlar va xizmatlarimiz', ls6_go: 'Obuna bo\'lish →', eco_tgc: 'Telegram-kanal', ls7_n: 'Akvaservis Instagramda', ls7_m: 'Parvarish bo\'yicha maslahatlar, xizmatlar va Direct orqali javoblar',
         eco_t: 'Aqua Service yagona ekotizimi', eco_s: 'Toshkentdagi rasmiy sahifalarimiz', eco_ym: 'Yandex Xaritalar', eco_olx: 'OLX.uz · e\'lon',
         fab_t: 'Narxni bilish', fab_s: '1 daqiqa · 300 000 so\'mdan',
         mob_call: '📞 Qo\'ng\'iroq', mob_tg: '✈ Telegramga rasm'
@@ -2469,6 +2526,10 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.dataset.i18n;
         if (t[k]) el.textContent = t[k];
+      });
+      // Путеводитель — на выбранном языке (меню, карточка-приглашение, подвал)
+      document.querySelectorAll('a[href^="/akvarium/"], a[href^="/uz/akvarium/"]').forEach(a => {
+        a.setAttribute('href', (lang === 'uz' ? '/uz' : '') + '/akvarium/' + location.search);
       });
       updateCalc();
     }
