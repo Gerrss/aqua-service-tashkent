@@ -1558,9 +1558,9 @@
     const utmSource = (params.get('utm_source') || '').replace(/[^\w\u0400-\u04FF.-]/g, '').slice(0, 40) || `site_${pageLang}`;
     const fmtSum = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
     const stepIndex = vol => PRICE_STEPS.findIndex(s => vol <= s.max);
-    function priceFor(vol, sub) {            // sub = абонемент, скидка 15%, но не ниже минимального выезда
+    function priceFor(vol, sub) {            // sub = абонемент: скидка не меньше 15%, округляем вниз; выезд не дешевле MIN_PRICE
       const base = PRICE_STEPS[stepIndex(vol)].price;
-      return sub ? Math.max(MIN_PRICE, Math.round(base * 0.85 / 10000) * 10000) : base;
+      return sub ? Math.max(MIN_PRICE, Math.floor(base * 0.85 / 10000) * 10000) : base;
     }
     function orderLink(text) { return `${TG_URL}?text=${encodeURIComponent(text)}`; }
 
