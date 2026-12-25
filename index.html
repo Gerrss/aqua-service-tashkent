@@ -416,6 +416,8 @@
       .wrap { padding: 0 16px; }
     }
 
+    /* Крупный текст в настройках телефона: шапка сжимает промежутки, название переносится на вторую строку, кнопка меню не уходит за край */
+    @media (max-width: 430px) { .hdr-inner { gap: 8px; } .hdr-right { gap: 4px; } .brand { gap: 8px; flex-shrink: 1; min-width: 0; white-space: normal; } }
     @media (max-width: 374px) { .brand { gap: 6px; } .brand-word { font-size: 15.5px; letter-spacing: .1em; } .brand-word span { font-size: 9px; } .hdr-inner { gap: 6px; } .hdr-right { gap: 4px; } }
     /* Меню на телефоне и планшете: те же пункты, что в шапке компьютера */
     .hdr-menu { display: none; }
@@ -761,6 +763,8 @@
     .dir-txt p { margin: 0; max-width: 480px; font-size: 16px; line-height: 1.55; }
     .dir-txt .dir-from { margin: 12px 0 14px; font-family: var(--font-display); font-size: 25px; line-height: 1.2; color: var(--teal-dark); }
     .dir-txt .dir-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 8px; }
+    .dir-txt .dir-more { margin-top: 14px; padding: 10px 20px; }
+    @media (max-width: 1100px) { .dir-txt .dir-more { padding: 8px 14px; font-size: 15px; } }
     @media (min-width: 681px) { .dir-one:not(.dir-aq) h3 + p { min-height: 3.1em; } }
     @media (min-width: 981px) and (max-width: 1400px) { .dir-one:not(.dir-aq) h3 + p { min-height: 4.65em; } }
 
@@ -912,6 +916,7 @@
       .dir-aq .dir-txt h3 { font-size: 32px; } .dir-aq .dir-txt p { font-size: 16px; } .dir-aq .dir-txt .dir-from { font-size: 24px; margin: 10px 0 12px; }
       .dir-txt { padding: 12px 10px 0 16px; } .dir-aq .dir-txt { padding: 14px 16px 26px; }
       .dir-txt .dir-links { flex-direction: column; margin-top: auto; padding-top: 4px; } .dir-links .lnk { font-size: 15px; }
+      .dir-txt .dir-more { margin-top: 12px; padding: 7px 10px; font-size: 14px; }
 
       .calc { padding: 20px 0 32px; }
       .calc .h2 { font-size: 27px; }
@@ -1197,6 +1202,7 @@
         <div class="dir-txt">
           <h3 data-i18n="dir_pool">Бассейны</h3>
           <p><span data-i18n="dir_pool_p">Чистим и&nbsp;моем бассейны.</span> <span data-i18n="tell_tel">Расскажем по&nbsp;телефону.</span></p>
+          <a class="btn-s dir-more" href="/bassein/" data-i18n="dir_pool_go">Что делаем и&nbsp;цены</a>
           <p class="dir-links"><a class="lnk" href="tel:+998935584645" onclick="trackGoal('click_phone')" aria-label="Позвонить и спросить о бассейне: +998 93 558 46 45" data-i18n="cta_call">Позвонить</a> <a class="lnk" data-case="Нужно почистить бассейн" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')" data-i18n="cta_photo">Фото в&nbsp;Telegram</a></p>
         </div>
       </article>
@@ -1413,6 +1419,7 @@
         <div class="ftr-links">
           <a href="tel:+998935584645" onclick="trackGoal('click_phone')">+998 93 558 46 45</a>
           <a href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')">Telegram</a>
+          <a href="/bassein/" data-i18n="dir_pool">Бассейны</a>
           <a href="/akvarium/" data-i18n="ftr_guide">Уход за&nbsp;аквариумом</a>
           <a href="/uz/" hreflang="uz" lang="uz">O'zbekcha</a>
         </div>
