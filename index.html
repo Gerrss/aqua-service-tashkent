@@ -247,7 +247,7 @@
       --leaf-glow: rgba(168, 230, 163, 0.22);
 
       --ink: #212529;
-      --ink-muted: #5C6B75;
+      --ink-muted: #46545E;
       --border-light: #DCE7EC;
 
       --font-display: 'Oswald', 'Arial Narrow', sans-serif;
@@ -563,11 +563,11 @@
       pointer-events: auto;
     }
     .hero-badge-btn {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 99px;
       border: 1px solid rgba(255,255,255,0.28);
       backdrop-filter: blur(8px);
@@ -575,12 +575,12 @@
       transition: transform 0.15s, background 0.2s;
     }
     .hero-badge-btn.before { background: rgba(24, 34, 22, 0.72); color: #E9F2D4; }
-    .hero-badge-btn.after { background: rgba(0, 119, 156, 0.82); color: #FFFFFF; border-color: rgba(127,220,245,0.5); }
+    .hero-badge-btn.after { background: var(--teal); color: #FFFFFF; border-color: rgba(127,220,245,0.5); }
     .hero-badge-btn:hover { transform: translateY(-1px); }
 
     /* Честная пометка: картинки первого экрана сгенерированы, это не фото заказа */
-    .hero-illus { position: absolute; right: 24px; bottom: 62px; z-index: 7; margin: 0; font-size: 12px; color: rgba(255,255,255,.72); text-shadow: 0 1px 6px rgba(0,0,0,.7); pointer-events: none; }
-    @media (max-width: 820px) { .hero-illus { right: 14px; bottom: 44px; font-size: 12px; } }
+    .hero-illus { position: absolute; right: 24px; bottom: 66px; z-index: 7; margin: 0; padding: 1px 9px 2px; border-radius: 99px; background: rgba(3,40,59,.72); color: #FFFFFF; font-size: 12px; line-height: 1.5; pointer-events: none; }
+    @media (max-width: 820px) { .hero-illus { right: 12px; bottom: 50px; } }
 
     .hero-content {
       position: relative;
@@ -596,10 +596,14 @@
     .hero-eyebrow {
       margin: 0 0 18px;
       font-size: clamp(11px, 1.1vw, 13.5px);
-      font-weight: 500;
-      letter-spacing: 0.22em;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--cyan-soft);
+      color: #FFFFFF;
+      text-shadow: 0 1px 3px rgba(6,20,15,.85), 0 0 14px rgba(6,20,15,.7);
+      width: fit-content;
+      background: rgba(6,20,15,.5); /* мягкая тень под строкой: сияние луча и край стекла не съедают буквы */
+      box-shadow: 0 0 14px 10px rgba(6,20,15,.5);
       animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) both;
     }
     .hero-title {
@@ -636,9 +640,10 @@
     .hero-sub {
       margin: 0 0 30px;
       max-width: 470px;
-      font-size: clamp(15px, 1.35vw, 17.5px);
-      font-weight: 300;
-      color: rgba(255, 255, 255, 0.90);
+      font-size: clamp(16px, 1.35vw, 17.5px);
+      font-weight: 500;
+      color: #FFFFFF;
+      text-shadow: 0 1px 10px rgba(6,20,15,.65);
       line-height: 1.6;
       animation: fadeUp 1s 0.24s cubic-bezier(.22,1,.36,1) both;
     }
@@ -646,7 +651,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 20px;
+      gap: 14px;
       animation: fadeUp 1s 0.36s cubic-bezier(.22,1,.36,1) both;
     }
     .btn-glow-pill {
@@ -666,15 +671,20 @@
       transform: translateY(-2px);
       box-shadow: 0 14px 36px rgba(0, 178, 224, 0.65);
     }
+    /* «Узнать цену» — вторая кнопка первого экрана: тёмная подложка и белый контур читаются на любой половине бегунка */
     .hero-link-alt {
-      font-size: 14.5px;
-      font-weight: 400;
-      color: rgba(255,255,255,0.88);
-      border-bottom: 1px solid rgba(255,255,255,0.45);
-      padding-bottom: 3px;
-      transition: color 0.2s, border-color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      padding: 13.5px 26px;
+      border: 1.5px solid #FFFFFF;
+      border-radius: 999px;
+      background: rgba(6, 20, 15, 0.62);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
     }
-    .hero-link-alt:hover { color: var(--cyan-soft); border-color: var(--cyan-soft); }
+    .hero-link-alt:hover { background: #FFFFFF; color: var(--teal-dark); }
 
     .hero-scroll-cue {
       position: absolute;
@@ -713,19 +723,19 @@
       }
       .hero-handle { width: 32px; height: 32px; font-size: 13px; top: 26px; }
       .hero-badges { right: 12px; bottom: 12px; gap: 6px; }
-      .hero-badge-btn { font-size: 10px; padding: 5px 10px; letter-spacing: 0.1em; }
+      .hero-badge-btn { padding: 7px 11px; letter-spacing: 0.06em; }
       .hero-content {
         padding: 20px 16px 36px;
         flex: 1;
         display: flex;
         align-items: center;
       }
-      .hero-eyebrow { margin-bottom: 10px; font-size: 10.5px; letter-spacing: 0.16em; }
+      .hero-eyebrow { margin-bottom: 10px; font-size: 12px; letter-spacing: 0.06em; line-height: 1.45; }
       .hero-title { margin-bottom: 12px; font-size: clamp(2.15rem, 8.8vw, 2.8rem); }
       .hero-title .nature-word { font-size: clamp(2.85rem, 12vw, 3.8rem); }
-      .hero-sub { margin-bottom: 18px; font-size: 14px; line-height: 1.5; }
-      .hero-cta-row { gap: 14px; }
-      .btn-glow-pill { padding: 13px 22px; font-size: 15px; }
+      .hero-sub { margin-bottom: 18px; font-size: 15px; line-height: 1.5; }
+      .hero-cta-row { gap: 10px; }
+      .btn-glow-pill { padding: 13px 22px; font-size: 15px; } .hero-link-alt { padding: 11.5px 20px; font-size: 15px; }
       .hero-scroll-cue { display: none; }
     }
     @media (min-width: 641px) and (max-width: 820px) { .hero-content { padding-left: 24px; padding-right: 24px; } }
@@ -747,7 +757,7 @@
       .btn-white:hover { background: var(--cyan-soft); border-color: var(--cyan-soft); color: var(--dark-ocean); }
       .btn-ghost:hover { background: rgba(127,220,245,.18); border-color: var(--cyan-soft); }
     }
-    .ill { position: absolute; right: 10px; bottom: 10px; padding: 1px 9px 2px; border-radius: 99px; background: rgba(3,40,59,.66); color: #FFFFFF; font-size: 12px; line-height: 1.5; }
+    .ill { position: absolute; right: 10px; bottom: 10px; padding: 1px 9px 2px; border-radius: 99px; background: rgba(3,40,59,.8); color: #FFFFFF; font-size: 12px; line-height: 1.5; }
 
     /* Направления: сплошная полоса из трёх видов воды сверху */
     .dir { padding: 56px 0 0; }
@@ -783,7 +793,10 @@
     #pod-klyuch .sit-cost { white-space: normal; width: min-content; justify-self: end; }
     .sit-do { font-size: 17px; line-height: 1.55; }
     .sit-list .sit-ans p { margin: 0; }
-    .sit-list .sit-ans .sit-add { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #4A5861; }
+    .sit-list .sit-ans .sit-add { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #3E4D56; }
+    .terms { display: grid; grid-template-columns: 92px 1fr; gap: 7px 14px; margin: 14px 0 0; font-size: 15px; line-height: 1.45; }
+    .terms dt { font-weight: 600; color: var(--dark-ocean); }
+    .terms dd { margin: 0; color: #3E4D56; }
     .sit-price { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.2; color: var(--teal-dark); }
     .sit-btns { display: flex; flex-wrap: wrap; gap: 10px; }
     .sit-urgent { margin: 22px 0 0; font-size: 17px; }
@@ -802,6 +815,19 @@
     }
     .sit-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
+    /* Фото с выездов: пары «до / после» и слова клиента (works.py) */
+    .rab { padding: 0 0 60px; }
+    .rab-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 32px 28px; margin-top: 24px; }
+    .rab figure { margin: 0; max-width: 760px; }
+    .rab-two { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .rab-pic { position: relative; }
+    .rab-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .rab-pic span { position: absolute; left: 10px; top: 10px; padding: 3px 12px 4px; border-radius: 99px; background: rgba(3,40,59,.8); color: #FFFFFF; font-size: 14px; font-weight: 600; }
+    .rab figcaption { margin-top: 12px; font-size: 16px; line-height: 1.5; }
+    .rab blockquote { margin: 12px 0 0; font-size: 18px; line-height: 1.5; color: var(--dark-ocean); }
+    .rab blockquote p { margin: 0; }
+    .rab cite { display: block; margin-top: 4px; font-size: 15px; font-style: normal; font-weight: 600; color: var(--ink-muted); }
+
     /* Цена: аквариум растёт вместе с литрами, рядом для сравнения бутыль 19 л */
     .calc { background: var(--dark-ocean); color: #FFFFFF; padding: 64px 0 64px; }
     .calc-g { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 72px; align-items: end; }
@@ -815,7 +841,7 @@
     @keyframes fishSwim { from { transform: translate(-2.6px, .5px); } to { transform: translate(2.6px, -.7px); } }
     .calc-read { display: flex; align-items: center; gap: 22px; margin-top: 18px; }
     .calc-read output { flex: none; min-width: 3.15em; font-family: var(--font-display); font-weight: 300; font-size: 50px; line-height: 1.1; white-space: nowrap; }
-    .calc-read p { margin: 0; font-size: 15px; line-height: 1.5; color: #CFE4EC; }
+    .calc-read p { margin: 0; font-size: 15px; line-height: 1.5; color: #E4F3F8; }
     .calc-read .calc-dim { color: #FFFFFF; font-weight: 600; }
     .calc-now { display: none; }
     .calc-slider { --p: 20%; position: relative; height: 56px; margin-top: 6px; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
@@ -824,7 +850,7 @@
     .calc-track i { position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--cyan); }
     .calc-thumb { position: absolute; left: clamp(22px, var(--p), calc(100% - 22px)); top: 28px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; display: grid; place-items: center; background: #FFFFFF; color: var(--teal-dark); font-size: 17px; font-weight: 700; line-height: 1; box-shadow: 0 0 0 5px rgba(0,178,224,.34); }
     .calc-slider input:focus-visible ~ .calc-thumb { outline: 3px solid #FFFFFF; outline-offset: 6px; }
-    .calc-ends { display: flex; justify-content: space-between; font-size: 14px; color: #BFE3EE; }
+    .calc-ends { display: flex; justify-content: space-between; font-size: 14px; color: #E4F3F8; }
     .calc-mode { display: grid; grid-template-columns: 1fr 1fr; min-width: 0; margin: 0; padding: 4px; border: 0; border-radius: 999px; background: rgba(127,220,245,.16); }
     .calc-mode label { position: relative; cursor: pointer; }
     .calc-mode input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -836,13 +862,14 @@
     .calc-steps button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 50px; padding: 4px 18px; border: 0; border-radius: 10px; background: transparent; color: #E4F3F8; font: inherit; font-size: 16px; font-weight: 500; text-align: left; cursor: pointer; }
     @media (hover: hover) { .calc-steps li:not(.is-on) button:hover { background: rgba(127,220,245,.12); } }
     .calc-steps span { white-space: nowrap; }
-    .calc-steps b { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-display); font-weight: 300; font-size: 21px; white-space: nowrap; }
+    .calc-steps b { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-display); font-weight: 400; font-size: 21px; white-space: nowrap; }
     .calc-steps s { font-size: 16px; opacity: .75; text-decoration-thickness: 1px; }
     .calc-steps .is-on button { min-height: 68px; background: #FFFFFF; color: var(--teal-dark); font-weight: 600; }
     .calc-steps .is-on b { font-weight: 400; font-size: 32px; }
     .calc-steps .is-on, .calc-steps .is-on + li { border-color: transparent; }
     @media (min-width: 981px) and (max-width: 1100px) { .calc-steps .is-on b { flex-direction: column; align-items: flex-end; gap: 0; font-size: 28px; line-height: 1.15; } .calc-steps .is-on s { font-size: 14px; line-height: 1; } }
-    .calc .calc-note { margin: 14px 0 0; min-height: 46px; font-size: 15px; line-height: 1.5; color: #CFE4EC; }
+    .calc .calc-note { margin: 14px 0 0; min-height: 46px; font-size: 15px; line-height: 1.5; color: #E4F3F8; }
+    .calc-note a { color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
     .calc-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
     .calc-cta .btn-s { flex: 1 1 0; white-space: nowrap; }
 
@@ -870,12 +897,38 @@
     .con .h2 { color: #FFFFFF; font-size: clamp(1.7rem, 2.5vw, 2.2rem); }
     .con-tel { display: inline-block; margin: 14px 0 8px; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.7rem, 5vw, 4.4rem); line-height: 1.15; color: #FFFFFF; }
     .con-tel:hover { color: var(--cyan-soft); }
-    .con p { margin: 0; max-width: 480px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.86); }
+    .con p { margin: 0; max-width: 480px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.94); }
     .con .btn-s { margin: 22px 0 26px; }
     .con .con-guide { margin-top: 12px; }
     .con-guide a { padding: 11px 0; color: var(--cyan-soft); text-decoration: underline; text-underline-offset: 4px; }
-    .con-pic { position: relative; min-height: 420px; }
-    .con-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+
+    /* Короткая заявка */
+    .req { display: grid; align-content: center; gap: 16px; min-width: 0; padding: 48px max(24px, calc(50vw - 566px)) 48px 48px; background: #E6F1F5; color: var(--ink); scroll-margin-top: 0; }
+    .con .req .h2 { color: var(--dark-ocean); }
+    .con .req p { max-width: none; font-size: 15px; line-height: 1.5; color: #3E4D56; }
+    .con .req .req-sub { margin-top: -10px; font-size: 16px; }
+    .req-row { display: grid; grid-template-columns: 1fr 120px; gap: 12px; }
+    .req-f { display: grid; gap: 5px; min-width: 0; }
+    .req-f > span, .req legend:not(.sr) { padding: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--dark-ocean); }
+    .req select, .req input[type="text"] { width: 100%; min-width: 0; height: 48px; padding: 0 14px; border: 1.5px solid #6F8C99; border-radius: 10px; background: #FFFFFF; color: var(--ink); font: 500 16px/1.2 var(--font-body); }
+    .req select { appearance: none; -webkit-appearance: none; padding-right: 36px; text-overflow: ellipsis; background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23004C68' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E") right 14px center no-repeat; }
+    .req-set { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+    .req-set legend { margin-bottom: 7px; }
+    .req-set label { position: relative; cursor: pointer; }
+    .req-set input[type="radio"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .req-set input[type="radio"] + span { display: grid; place-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid #6F8C99; border-radius: 999px; background: #FFFFFF; font-size: 15px; font-weight: 600; white-space: nowrap; color: var(--teal-dark); }
+    .req-set input:checked + span { border-color: var(--teal); background: var(--teal); color: #FFFFFF; }
+    .req-set input:focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 3px; }
+    .req-set input:disabled { cursor: default; }
+    .req-set input:disabled + span { border-color: #B9C9D1; background: transparent; color: #5F6F78; text-decoration: line-through; }
+    .req-set label[hidden] { display: none; }
+    .req .req-date select { height: 47px; border-radius: 999px; }
+    .con .req .btn-s { width: 100%; margin: 4px 0 0; }
+    .con .req .req-note { margin-top: -6px; }
+    .req-note b { color: var(--dark-ocean); }
+    .how-steps a { color: var(--teal-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+    .calc .calc-req { margin: 6px 0 0; text-align: center; }
+    .calc-req a { display: inline-block; padding: 10px 0; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
     /* Планшет и телефон */
     @media (max-width: 980px) {
@@ -908,7 +961,7 @@
       .how { padding: 48px 0 40px; }
       .how-g { grid-template-columns: 1fr; gap: 44px; }
       .con { grid-template-columns: minmax(0, 1fr); }
-      .con-pic { order: -1; min-height: 0; height: clamp(210px, 48vw, 400px); }
+      .req { padding: 40px 24px 44px; }
       .con-txt { padding: 44px 24px 40px; }
     }
     @media (max-width: 680px) {
@@ -945,6 +998,12 @@
       .faq summary { min-height: 56px; font-size: 17px; }
       .faq p { padding: 0 20px 16px 0; }
       .con-txt { padding: 40px 16px 36px; }
+      .req { padding: 32px 16px 36px; gap: 14px; }
+      .req-row { grid-template-columns: 1fr 104px; gap: 10px; }
+      .req-times { display: grid; grid-template-columns: 1fr 1fr; }
+      /* Заявка сразу под номером, путеводитель есть в меню и в подвале — на телефоне не повторяем */
+      .con-txt .btn-s, .con .con-guide { display: none; }
+      .con-txt p + p { margin-top: 12px; }
       .con .btn-s { margin: 18px 0 20px; }
     }
     @media (max-width: 374px) {
@@ -956,12 +1015,12 @@
     .mob-bar.is-near { transform: translateY(110%); visibility: hidden; }
 
 
-    footer { background: #041722; color: rgba(255,255,255,.72); padding: 32px 0 40px; font-size: 14px; }
+    footer { background: #041722; color: rgba(255,255,255,.86); padding: 32px 0 40px; font-size: 14px; }
     footer strong { color: #FFFFFF; font-weight: 600; }
     .ftr-main { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
     .ftr-links { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
     .ftr-links a, .ftr-places a { color: var(--cyan-soft); }
-    .ftr-places { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; line-height: 2; }
+    .ftr-places { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); font-size: 14px; line-height: 2; }
     .ftr-places a { text-decoration: underline; text-decoration-color: rgba(127,220,245,.4); text-underline-offset: 3px; }
     @media (max-width: 680px) { footer { padding-bottom: 104px; } }
 
@@ -1281,7 +1340,13 @@
             <div class="sit-pic"><img src="img/06-after-top.webp" width="950" height="697" loading="lazy" decoding="async" alt="Чистый аквариум, вид сверху" /><span class="ill" data-i18n="illus">иллюстрация</span></div>
             <div class="sit-body">
               <p class="sit-do" data-i18n="r5_do">Приезжаем по&nbsp;графику и&nbsp;чистим аквариум. Подготовим его и&nbsp;к&nbsp;вашему отпуску.</p>
-              <p class="sit-add"><span data-i18n="r5_add">Скидка&nbsp;— для аквариумов больше 100&nbsp;литров: выезд не&nbsp;меньше 300&nbsp;000&nbsp;сум.</span> <a href="#simulator" data-mode="sub" data-i18n="count_price">Посчитать цену</a></p>
+              <dl class="terms">
+                <dt data-i18n="ab1_h">Как часто</dt><dd data-i18n="ab1_p">От&nbsp;1&nbsp;до&nbsp;4&nbsp;раз в&nbsp;месяц. График подберём под&nbsp;ваш аквариум.</dd>
+                <dt data-i18n="ab2_h">Срок</dt><dd data-i18n="ab2_p">Обязательного срока нет. Платите за&nbsp;каждый приезд отдельно.</dd>
+                <dt data-i18n="ab3_h">Скидка</dt><dd data-i18n="ab3_p">15% от&nbsp;цены разовой чистки. Сумму округляем вниз до&nbsp;10&nbsp;000&nbsp;сум.</dd>
+                <dt data-i18n="ab4_h">Минимум</dt><dd data-i18n="ab4_p">300&nbsp;000&nbsp;сум за&nbsp;приезд. До&nbsp;100&nbsp;л скидки поэтому нет, 101–250&nbsp;л&nbsp;— 300&nbsp;000 вместо 350&nbsp;000&nbsp;сум.</dd>
+              </dl>
+              <p class="sit-add"><a href="#simulator" data-mode="sub" data-i18n="count_price">Посчитать цену</a></p>
               <p class="sit-price" data-i18n="sale15">скидка 15%</p>
               <div class="sit-btns"><a class="btn-s" href="tel:+998935584645" onclick="trackGoal('click_phone')" data-i18n="cta_call">Позвонить</a><a class="btn-s btn-line" data-case="Нужен уход за аквариумом по графику" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')" data-i18n="cta_photo">Фото в&nbsp;Telegram</a></div>
             </div>
@@ -1315,6 +1380,10 @@
       <p class="sit-urgent"><strong data-i18n="urg_q">Нужно сегодня?</strong> <a href="tel:+998935584645" onclick="trackGoal('click_phone')" data-i18n="urg_call">Позвоните</a><span data-i18n="urg_p">, можем приехать в&nbsp;день звонка.</span></p>
     </div>
   </section>
+
+  <!-- ФОТО С ВЫЕЗДОВ: блок собирает works.py из настоящих снимков, руками не править. Пусто — снимков ещё нет -->
+  <!-- raboty:start -->
+  <!-- raboty:end -->
 
   <!-- 5. СКОЛЬКО СТОИТ: живой аквариум и цены по литрам -->
   <section class="calc" id="simulator">
@@ -1362,16 +1431,17 @@
         </fieldset>
         <ul class="calc-steps" id="calc-steps">
           <li class="is-on"><button type="button" data-vol="100" aria-pressed="true"><span data-i18n="step1">до&nbsp;100&nbsp;л</span><b data-i18n="p300">от&nbsp;300&nbsp;000&nbsp;сум</b></button></li>
-          <li><button type="button" data-vol="180" aria-pressed="false"><span data-i18n="step2">100–250&nbsp;л</span><b data-i18n="p350">от&nbsp;350&nbsp;000&nbsp;сум</b></button></li>
-          <li><button type="button" data-vol="350" aria-pressed="false"><span data-i18n="step3">250–450&nbsp;л</span><b data-i18n="p450">от&nbsp;450&nbsp;000&nbsp;сум</b></button></li>
-          <li><button type="button" data-vol="570" aria-pressed="false"><span data-i18n="step4">450–700&nbsp;л</span><b data-i18n="p550">от&nbsp;550&nbsp;000&nbsp;сум</b></button></li>
+          <li><button type="button" data-vol="180" aria-pressed="false"><span data-i18n="step2">101–250&nbsp;л</span><b data-i18n="p350">от&nbsp;350&nbsp;000&nbsp;сум</b></button></li>
+          <li><button type="button" data-vol="350" aria-pressed="false"><span data-i18n="step3">251–450&nbsp;л</span><b data-i18n="p450">от&nbsp;450&nbsp;000&nbsp;сум</b></button></li>
+          <li><button type="button" data-vol="570" aria-pressed="false"><span data-i18n="step4">451–700&nbsp;л</span><b data-i18n="p550">от&nbsp;550&nbsp;000&nbsp;сум</b></button></li>
           <li><button type="button" data-vol="850" aria-pressed="false"><span data-i18n="step5">больше 700&nbsp;л</span><b data-i18n="p650">от&nbsp;650&nbsp;000&nbsp;сум</b></button></li>
         </ul>
-        <p class="calc-note" id="calc-note" aria-live="polite" data-i18n="calc_note">Это цена чистки за&nbsp;один приезд. Точную назовём до&nbsp;выезда: зависит от&nbsp;литров и&nbsp;загрязнения.</p>
+        <p class="calc-note"><span id="calc-note" aria-live="polite" data-i18n="calc_note">Это цена чистки за&nbsp;один приезд. Точную назовём до&nbsp;выезда: зависит от&nbsp;литров и&nbsp;загрязнения.</span> <a id="calc-terms" href="#abonement" data-i18n="calc_terms" hidden>Условия абонемента</a></p>
         <div class="calc-cta">
           <a class="btn-s btn-white" href="tel:+998935584645" onclick="trackGoal('click_phone')" data-i18n="cta_call">Позвонить</a>
           <a class="btn-s btn-ghost" id="calc-tg-btn" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('calc_telegram')" data-i18n="cta_photo">Фото в&nbsp;Telegram</a>
         </div>
+        <p class="calc-req"><a href="#zayavka" data-i18n="calc_req">Выбрать удобный день и&nbsp;время</a></p>
       </div>
     </div>
   </section>
@@ -1382,7 +1452,7 @@
       <div id="kak">
         <h2 class="h2" data-i18n="how_h">Как заказать</h2>
         <ol class="how-steps">
-          <li><h3 data-i18n="how1_h">Позвоните или&nbsp;пришлите фото</h3><p data-i18n="how1_p">Скажите, сколько примерно литров и&nbsp;что&nbsp;с&nbsp;аквариумом.</p></li>
+          <li><h3 data-i18n="how1_h">Позвоните или&nbsp;пришлите фото</h3><p><span data-i18n="how1_p">Скажите, сколько примерно литров и&nbsp;что&nbsp;с&nbsp;аквариумом.</span> <a href="#zayavka" data-i18n="how1_a">Заполнить заявку</a></p></li>
           <li><h3 data-i18n="how2_h">Назовём цену до&nbsp;выезда</h3><p data-i18n="how2_p">И&nbsp;договоримся, когда вам удобно.</p></li>
           <li><h3 data-i18n="how3_h">Приедем и&nbsp;всё сделаем</h3><p data-i18n="how3_p">В&nbsp;бахилах, со&nbsp;своим инструментом, шлангами и&nbsp;защитным ковриком. После работы вокруг сухо и&nbsp;чисто.</p></li>
         </ol>
@@ -1409,7 +1479,43 @@
       <p data-i18n="con_where">Выезжаем по&nbsp;всему Ташкенту: Мирабад, Юнусабад, Яккасарай, Мирзо-Улугбек, Чиланзар, Сергели и&nbsp;другие районы.</p>
       <p class="con-guide"><span data-i18n="con_guide">Как ухаживать за&nbsp;рыбами между чистками&nbsp;— в&nbsp;нашем</span> <a href="/akvarium/" data-i18n="con_guide_a">путеводителе по&nbsp;аквариуму</a>.</p>
     </div>
-    <div class="con-pic"><img src="img/v2/loc-house.webp" width="960" height="720" loading="lazy" decoding="async" alt="Большой аквариум в каменной стене гостиной" /><span class="ill" data-i18n="illus">иллюстрация</span></div>
+    <!-- Короткая заявка: ничего никуда не отправляет, а собирает текст и открывает с ним Telegram. Фото клиент добавляет там же. value — слова заявки, она уходит по-русски -->
+    <form class="req" id="zayavka" aria-labelledby="req-h" autocomplete="off">
+      <h2 class="h2" id="req-h" data-i18n="req_h">Короткая заявка</h2>
+      <p class="req-sub" data-i18n="req_sub">Заполните, что знаете. Остальное спросим.</p>
+      <div class="req-row">
+        <label class="req-f"><span data-i18n="req_what">Что нужно</span>
+          <select id="req-what">
+            <option value="Нужна чистка аквариума" data-i18n="req_o1">Чистка аквариума</option>
+            <option value="Вода в аквариуме мутная или зелёная" data-i18n="r2_h">Вода мутная или&nbsp;зелёная</option>
+            <option value="Нужен уход за аквариумом по абонементу" data-i18n="r5_s">Уход по&nbsp;абонементу</option>
+            <option value="Нужно запустить аквариум" data-i18n="req_o3">Запуск аквариума</option>
+            <option value="Нужно перевезти аквариум" data-i18n="req_o4">Перевозка аквариума</option>
+            <option value="Хочу аквариум под ключ" data-i18n="r7_h">Аквариум под&nbsp;ключ</option>
+            <option value="Аквариум в кафе или офисе, нужен уход" data-i18n="r6_h">Кафе, офис, клиника</option>
+            <option value="Нужно почистить бассейн" data-i18n="dir_pool">Бассейны</option>
+            <option value="Пишу насчёт пруда в саду" data-i18n="dir_pond">Пруды</option>
+          </select></label>
+        <label class="req-f req-vol"><span data-i18n="req_vol">Литры</span><input id="req-vol" type="text" inputmode="numeric" maxlength="6" /></label>
+      </div>
+      <fieldset class="req-set">
+        <legend data-i18n="req_day">Когда удобно</legend>
+        <label><input type="radio" name="req-day" value="0" /><span data-i18n="req_d0">Сегодня</span></label>
+        <label><input type="radio" name="req-day" value="1" /><span data-i18n="req_d1">Завтра</span></label>
+        <label><input type="radio" name="req-day" value="x" /><span data-i18n="req_dx">Другой день</span></label>
+        <label class="req-date" id="req-date-box" hidden><span class="sr" data-i18n="req_day">Когда удобно</span><select id="req-date"><option value="" data-i18n="req_date">Выберите день</option></select></label>
+      </fieldset>
+      <fieldset class="req-set req-times">
+        <legend class="sr" data-i18n="req_time">Время</legend>
+        <label><input type="radio" name="req-time" value="" checked /><span data-i18n="req_t0">Любое время</span></label>
+        <label><input type="radio" name="req-time" value="09:00-12:00" /><span>09:00–12:00</span></label>
+        <label><input type="radio" name="req-time" value="12:00-17:00" /><span>12:00–17:00</span></label>
+        <label><input type="radio" name="req-time" value="17:00-21:00" /><span>17:00–21:00</span></label>
+      </fieldset>
+      <label class="req-f"><span data-i18n="req_area">Район или&nbsp;ориентир</span><input id="req-area" type="text" maxlength="60" /></label>
+      <a class="btn-s req-go" id="req-go" href="https://t.me/+998935584645" target="_blank" rel="noopener" onclick="trackGoal('click_telegram')" data-i18n="req_go">Открыть заявку в&nbsp;Telegram</a>
+      <p class="req-note"><b data-i18n="req_n1">Текст уже будет готов.</b> <span data-i18n="req_n2">Добавьте в&nbsp;чате фото и&nbsp;нажмите «Отправить»: до&nbsp;этого заявка к&nbsp;нам не&nbsp;придёт. В&nbsp;ответ назовём цену и&nbsp;подтвердим время.</span></p>
+    </form>
   </section>
 
 
@@ -1613,7 +1719,7 @@
     };
     openByHash();
     window.addEventListener('hashchange', openByHash);
-    sitList.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) setTimeout(openByHash); }); // повторное нажатие на ту же ссылку
+    document.addEventListener('click', e => { if (e.target.closest('.sit a[href^="#"], #calc-terms')) setTimeout(openByHash); }); // повторное нажатие на ту же ссылку
     // Клиент уже нажал или прокрутил — после догрузки страницу не двигаем
     let touched = false;
     ['pointerdown', 'wheel', 'keydown'].forEach(t => window.addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
@@ -1665,15 +1771,15 @@
         vol: v => `${v}${NB}л`, dim: (l, w, h) => `примерно ${l}${NB}×${NB}${w}${NB}×${NB}${h}${NB}см`, price: p => `от${NB}${p}${NB}сум`,
         aria: (v, more, p) => `${v} литров${more ? ' и больше' : ''}, от ${p} сум`,
         once: `Это цена чистки за${NB}один приезд. Точную назовём до${NB}выезда: зависит от${NB}литров и${NB}загрязнения.`,
-        subMin: `Приезжаем по${NB}графику. До${NB}100${NB}л цена та${NB}же: выезд не${NB}меньше 300${NB}000${NB}сум.`,
-        sub: `Приезжаем по${NB}графику. Это цена за${NB}каждый приезд, скидка уже учтена.`
+        subMin: `Цена за${NB}каждый приезд. До${NB}100${NB}л она та${NB}же: выезд не${NB}меньше 300${NB}000${NB}сум.`,
+        sub: `Цена за${NB}каждый приезд, скидка уже учтена.`
       },
       uz: {
         vol: v => `${v}${NB}l`, dim: (l, w, h) => `taxminan ${l}${NB}×${NB}${w}${NB}×${NB}${h}${NB}sm`, price: p => `${p}${NB}so'mdan`,
         aria: (v, more, p) => `${v} litr${more ? " va undan ko'p" : ''}, ${p} so'mdan`,
         once: `Bu bir marta kelib tozalash narxi. Aniq summani borishdan oldin aytamiz: u litr va ifloslanishga bog'liq.`,
-        subMin: `Jadval bo'yicha kelamiz. 100${NB}l gacha narx o'zgarmaydi: bir tashrif narxi 300${NB}000${NB}so'mdan kam bo'lmaydi.`,
-        sub: `Jadval bo'yicha kelamiz. Bu har bir tashrif narxi, chegirma hisobga olingan.`
+        subMin: `Bu har bir tashrif narxi. 100${NB}l gacha u o'zgarmaydi: tashrif 300${NB}000${NB}so'mdan kam bo'lmaydi.`,
+        sub: `Bu har bir tashrif narxi, chegirma hisobga olingan.`
       }
     }[pageLang];
     let calcTouched = false;
@@ -1693,6 +1799,7 @@
       $a('calc-now').textContent = WORDS.price(fmtSum(priceFor(vol, sub)));
       const note = !sub ? WORDS.once : on === 0 ? WORDS.subMin : WORDS.sub;
       if ($a('calc-note').textContent !== note) $a('calc-note').textContent = note; // не повторяем вслух одно и то же
+      $a('calc-terms').hidden = !sub;
       const link = orderLink(`Здравствуйте! Нужна чистка аквариума: ${fmtSum(vol)} л${more}, ${!sub ? 'один раз' : on === 0 ? 'абонемент' : 'абонемент −15%'}. Цена с сайта: от ${fmtSum(priceFor(vol, sub))} сум. Сейчас пришлю фото. (источник: ${utmSource})`);
       $a('calc-tg-btn').href = link;
       // Клиент выбрал литры — нижняя панель телефона отправляет ту же заявку
@@ -1738,9 +1845,47 @@
       calcModes.forEach(r => { r.checked = r.value === a.dataset.mode; });
       calcTouched = true; renderCalc();
     }));
-    renderCalc();
-    // «Назад»: браузер возвращает литры и режим после запуска скрипта — пересчитываем цену и заявку
-    window.addEventListener('pageshow', renderCalc);
+    /* ============================================================
+       5. КОРОТКАЯ ЗАЯВКА: текст для Telegram из отмеченного. День и час — по Ташкенту (UTC+5), в каком бы городе ни был телефон
+       ============================================================ */
+    const reqForm = $a('zayavka'), reqVol = $a('req-vol'), reqDate = $a('req-date');
+    const SUB_CASE = 'Нужен уход за аквариумом по абонементу', PRICED = ['Нужна чистка аквариума', SUB_CASE]; // цена по литрам есть только у этих двух
+    const tashkent = (plusDays = 0) => new Date(Date.now() + (5 * 60 + plusDays * 1440) * 60000); // читать через getUTC…
+    const isoDay = d => d.toISOString().slice(0, 10);
+    const DAYS = { ru: ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], uz: ['yak', 'du', 'se', 'chor', 'pay', 'ju', 'shan'] };
+    const dayText = (d, lang = 'ru') => `${DAYS[lang][d.getUTCDay()]} ${isoDay(d).slice(8)}.${isoDay(d).slice(5, 7)}`;
+    // Список дней вместо поля даты: пустое поле даты в Safari на iPhone — белый овал без подсказки
+    for (let i = 2; i <= 21; i++) reqDate.add(new Option(dayText(tashkent(i), pageLang), isoDay(tashkent(i))));
+    const picked = name => (reqForm.querySelector(`input[name="${name}"]:checked`) || {}).value;
+    function renderReq() {
+      const hour = tashkent().getUTCHours(), today = reqForm.querySelector('[name="req-day"][value="0"]');
+      today.disabled = today.parentElement.hidden = hour >= 20; if (today.disabled) today.checked = false; // работаем до 21:00
+      const day = picked('req-day');
+      reqForm.querySelectorAll('[name="req-time"]').forEach(r => { r.disabled = day === '0' && !!r.value && hour >= parseInt(r.value.slice(6), 10) - 1; if (r.disabled && r.checked) reqForm.querySelector('[name="req-time"][value=""]').checked = true; });
+      $a('req-date-box').hidden = day !== 'x';
+      const time = picked('req-time'), what = $a('req-what').value, vol = Math.min(99999, Number(reqVol.value.replace(/\D/g, ''))), clean = $a('req-area').value.replace(/\s+/g, ' ').trim();
+      const when = day === '0' ? `сегодня, ${dayText(tashkent())}` : day === '1' ? `завтра, ${dayText(tashkent(1))}` : day === 'x' && reqDate.value ? dayText(new Date(reqDate.value + 'T00:00Z')) : '';
+      const hours = time ? `с ${time.replace('-', ' до ')}` : '';
+      $a('req-go').href = orderLink([`Здравствуйте! ${what}${vol ? `, ${fmtSum(vol)} л` : ''}.`,
+        `Когда удобно: ${[when, hours].filter(Boolean).join(', ') || 'договоримся'}.`, clean && `Район: ${clean}.`,
+        vol >= 1 && PRICED.includes(what) && `Цена с сайта: от ${fmtSum(priceFor(vol, what === SUB_CASE))} сум.`,
+        `Сейчас пришлю фото. (источник: ${utmSource})`].filter(Boolean).join(' '));
+    }
+    let reqVolTyped = false;
+    reqVol.addEventListener('input', () => { reqVolTyped = true; });
+    ['input', 'change'].forEach(t => reqForm.addEventListener(t, renderReq));
+    $a('req-go').addEventListener('pointerdown', renderReq); // страница могла простоять открытой до завтра
+    reqForm.addEventListener('submit', e => { e.preventDefault(); renderReq(); $a('req-go').click(); });
+    // Литры и абонемент, выбранные в калькуляторе, заявка берёт сама, пока клиент не вписал свои
+    document.querySelector('.calc-req a').addEventListener('click', () => {
+      if (!reqVolTyped) reqVol.value = calcRange.value;
+      if (PRICED.includes($a('req-what').value)) $a('req-what').value = PRICED[document.querySelector('input[name="calc-mode"]:checked').value === 'sub' ? 1 : 0];
+      renderReq();
+    });
+
+    renderCalc(); renderReq();
+    // «Назад»: браузер возвращает литры, режим и поля заявки после запуска скрипта — пересчитываем цену и заявку
+    window.addEventListener('pageshow', () => { renderCalc(); renderReq(); });
     // Рядом уже есть «Позвонить» и Telegram — нижняя панель телефона их не повторяет
     if ('IntersectionObserver' in window) {
       const near = new Set();
@@ -1748,7 +1893,7 @@
         list.forEach(en => near[en.isIntersecting ? 'add' : 'delete'](en.target));
         $a('mob-bar').classList.toggle('is-near', near.size > 0);
       }, { threshold: 0.6 });
-      document.querySelectorAll('.calc-cta, .con-tel, .sit-btns').forEach(el => seen.observe(el));
+      document.querySelectorAll('.calc-cta, .con-tel, .sit-btns, .req-go').forEach(el => seen.observe(el));
     }
 
 
