@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script>
+    // Ссылку в шапке Instagram меняют только с телефона, и там стоит путеводитель: зрителя роликов сразу ведём в игру. Пришёл сюда из игры, с нашей страницы или по месту (#…) — остаётся
+    if (/[?&]utm_source=instagram(&|$)/.test(location.search) && !location.hash && !document.referrer.includes('//' + location.host + '/'))
+      location.replace((document.documentElement.lang === 'uz' ? '/uz' : '') + '/igra/' + location.search);
+  </script>
   <title>Akvarium parvarishi — Akvaservis qo&#x27;llanmasi, Toshkent</title>
   <link rel="icon" type="image/svg+xml" href="/img/brand/logo-mark.svg" />
   <link rel="apple-touch-icon" href="/img/brand/logo-avatar-1024.png" />
@@ -40,7 +45,7 @@
         "mainEntityOfPage": "https://aqua-service.uz/uz/akvarium/",
         "image": "https://aqua-service.uz/img/v2/hero-after.webp",
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-30",
         "author": {
           "@type": "Organization",
           "@id": "https://aqua-service.uz/#business",
