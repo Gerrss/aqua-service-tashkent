@@ -1864,10 +1864,10 @@
       reqForm.querySelectorAll('[name="req-time"]').forEach(r => { r.disabled = day === '0' && !!r.value && hour >= parseInt(r.value.slice(6), 10) - 1; if (r.disabled && r.checked) reqForm.querySelector('[name="req-time"][value=""]').checked = true; });
       $a('req-date-box').hidden = day !== 'x';
       const time = picked('req-time'), what = $a('req-what').value, vol = Math.min(99999, Number(reqVol.value.replace(/\D/g, ''))), clean = $a('req-area').value.replace(/\s+/g, ' ').trim();
-      const when = day === '0' ? `сегодня, ${dayText(tashkent())}` : day === '1' ? `завтра, ${dayText(tashkent(1))}` : day === 'x' && reqDate.value ? dayText(new Date(reqDate.value + 'T00:00Z')) : '';
+      const when = day === '0' ? `сегодня, ${dayText(tashkent())}` : day === '1' ? `завтра, ${dayText(tashkent(1))}` : day === 'x' ? (reqDate.value ? dayText(new Date(reqDate.value + 'T00:00Z')) : 'другой день, дата не выбрана') : '';
       const hours = time ? `с ${time.replace('-', ' до ')}` : '';
       $a('req-go').href = orderLink([`Здравствуйте! ${what}${vol ? `, ${fmtSum(vol)} л` : ''}.`,
-        `Когда удобно: ${[when, hours].filter(Boolean).join(', ') || 'договоримся'}.`, clean && `Район: ${clean}.`,
+        `Когда удобно: ${[when, hours, !when && hours && 'день не выбран'].filter(Boolean).join(', ') || 'договоримся'}.`, clean && `Район: ${clean}.`,
         vol >= 1 && PRICED.includes(what) && `Цена с сайта: от ${fmtSum(priceFor(vol, what === SUB_CASE))} сум.`,
         `Сейчас пришлю фото. (источник: ${utmSource})`].filter(Boolean).join(' '));
     }
