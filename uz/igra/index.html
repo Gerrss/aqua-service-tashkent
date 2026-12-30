@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    // Зритель Instagram с телефоном на узбекском сразу видит узбекскую игру; выбрал язык сам или пришёл с нашей страницы — остаётся
+    if (document.documentElement.lang === 'ru' && /^uz/i.test(navigator.language) && /[?&]utm_source=instagram(&|$)/.test(location.search) && !document.referrer.includes('//' + location.host + '/'))
+      location.replace('/uz/igra/' + location.search);
+  </script>
   <title>Baliqlar aldaydi. Topasizmi? 6 savolli o'yin | Akvaservis</title>
   <link rel="icon" type="image/svg+xml" href="../../img/brand/logo-mark.svg" />
   <link rel="apple-touch-icon" href="../../img/brand/logo-avatar-1024.png" />
@@ -305,6 +310,7 @@
 
     /* ============ ИГРА: на телефоне весь вопрос помещается в экран без прокрутки ============ */
     [hidden] { display: none !important; }
+    .q-say, .q-you, .fin-num { outline: 0; }  /* фокус сюда ставит скрипт — для чтения с экрана */
     .game { background: var(--dark-ocean); color: #FFFFFF; }
     .g-in { display: flex; flex-direction: column; min-height: calc(100vh - var(--hdr-h)); min-height: calc(100svh - var(--hdr-h)); }
     .g-top { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; padding: 12px 16px; }
@@ -362,6 +368,13 @@
       .q-panel { padding: 0; }
       .is-done .q-say { font-size: 24px; }
       .q-ver { font-size: 46px; } .q-fact { font-size: 19px; } .q-src { font-size: 14px; } .fin h2 { font-size: 36px; }
+    }
+    @media (max-width: 820px) { .is-done .q-pic { flex-basis: 96px; min-height: 96px; } }  /* крупный шрифт: сжимается картинка, а не уходит кнопка */
+    @media (orientation: landscape) and (max-height: 480px) {
+      .g-in { min-height: 0; padding-bottom: 12px; } .g-top { padding: 6px 16px; } .g-top h1 { font-size: 20px; }
+      .q, .fin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; align-items: center; }
+      .q-pic, .fin .q-pic { height: calc(100vh - var(--hdr-h) - 60px); min-height: 0; } .q-panel { padding: 0 16px 0 0; }
+      .q-ver { font-size: 24px; } .q-fact { font-size: 15px; line-height: 1.4; }
     }
     @media (prefers-reduced-motion: reduce) { .is-done .q-res { animation: none; } html { scroll-behavior: auto; } }
 
@@ -473,7 +486,7 @@
         <div class="q-pic">
           <img src="../../img/igra/somik.webp" width="828" height="920" alt="Suv tubida ikki laqqacha, oralarida pufak ko'tarilyapti" fetchpriority="high" decoding="async" />
           <video src="../../img/igra/somik.mp4" width="594" height="660" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-          <p class="q-say"><span data-i18n="s1_a">Pufakmi?</span> <b data-i18n="s1_b">Bu men emas.</b></p>
+          <p class="q-say" tabindex="-1"><span data-i18n="s1_a">Pufakmi?</span> <b data-i18n="s1_b">Bu men emas.</b></p>
         </div>
         <div class="q-panel">
           <div class="q-ask">
@@ -481,9 +494,9 @@
             <button class="g-btn g-true" type="button" data-a="truth" data-i18n="b_true">Rost</button>
           </div>
           <div class="q-res" hidden>
-            <p class="q-you"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Baliq sizni aldab ketdi</span></p>
+            <p class="q-you" tabindex="-1"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Topolmadingiz</span></p>
             <h2 class="q-ver" tabindex="-1" data-i18n="v_lie">Aldayapti!</h2>
-            <p class="q-fact" data-i18n="f1_p">Aynan o'zi. Koridoras laqqachasi havoni og'zidan yutadi, kislorodni ichagi oladi, qolgani orqasidan chiqadi. U jabrasi bilan ham nafas oladi.</p>
+            <p class="q-fact" data-i18n="f1_p">Aynan o'zi. Koridoras laqqachasi havoni og'zi bilan yutadi, kislorodni ichagi oladi, qolgani orqasidan chiqadi. U jabrasi bilan ham nafas oladi.</p>
             <p class="q-src"><span data-i18n="src">Manba:</span> <a href="https://doi.org/10.1139/z80-273" target="_blank" rel="noopener" data-i18n="f1_src">Kanada zoologiya jurnali, 1980</a></p>
             <button class="g-btn g-next" type="button" data-i18n="b_next">Keyingi baliq</button>
           </div>
@@ -493,7 +506,7 @@
         <div class="q-pic">
           <img src="../../img/igra/rul.webp" width="828" height="920" alt="O'quv belgisi bor g'ildirakli akvariumda oltin baliqcha" loading="lazy" decoding="async" />
           <video src="../../img/igra/rul.mp4" width="594" height="660" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-          <p class="q-say"><span data-i18n="s2_a">Akvariumni</span> <b data-i18n="s2_b">o'zim haydayman.</b></p>
+          <p class="q-say" tabindex="-1"><span data-i18n="s2_a">Akvariumni</span> <b data-i18n="s2_b">o'zim haydayman.</b></p>
         </div>
         <div class="q-panel">
           <div class="q-ask">
@@ -501,7 +514,7 @@
             <button class="g-btn g-true" type="button" data-a="truth" data-i18n="b_true">Rost</button>
           </div>
           <div class="q-res" hidden>
-            <p class="q-you"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Baliq sizni aldab ketdi</span></p>
+            <p class="q-you" tabindex="-1"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Topolmadingiz</span></p>
             <h2 class="q-ver" tabindex="-1" data-i18n="v_true">Rost gap</h2>
             <p class="q-fact" data-i18n="f2_p">Akvarium aravaga qo'yildi: baliqcha qayoqqa suzsa, g'ildiraklar ham o'sha yoqqa yurdi. Bir necha kunda baliqchalar nishonga yetib borishni o'rgandi.</p>
             <p class="q-src"><span data-i18n="src">Manba:</span> <a href="https://www.sciencedaily.com/releases/2022/01/220104112241.htm" target="_blank" rel="noopener" data-i18n="f2_src">Ben-Gurion universiteti, 2022</a></p>
@@ -513,7 +526,7 @@
         <div class="q-pic">
           <img src="../../img/igra/petushok.webp" width="828" height="920" alt="Lunji to'la ko'k petushok" loading="lazy" decoding="async" />
           <video src="../../img/igra/petushok.mp4" width="594" height="660" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-          <p class="q-say"><span data-i18n="s3_a">Uvildiriqmi?</span> <b data-i18n="s3_b">Ha, yeyapman.</b></p>
+          <p class="q-say" tabindex="-1"><span data-i18n="s3_a">Uvildiriqmi?</span> <b data-i18n="s3_b">Meniki emas.</b></p>
         </div>
         <div class="q-panel">
           <div class="q-ask">
@@ -521,9 +534,9 @@
             <button class="g-btn g-true" type="button" data-a="truth" data-i18n="b_true">Rost</button>
           </div>
           <div class="q-res" hidden>
-            <p class="q-you"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Baliq sizni aldab ketdi</span></p>
+            <p class="q-you" tabindex="-1"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Topolmadingiz</span></p>
             <h2 class="q-ver" tabindex="-1" data-i18n="v_lie">Aldayapti!</h2>
-            <p class="q-fact" data-i18n="f3_p">U uvildiriqni qutqaryapti. Petushokning uvildirig'i cho'kadi: otasi uni og'zi bilan tutib, pufakchali uyasiga qaytaradi. Uyani ham o'zi quradi.</p>
+            <p class="q-fact" data-i18n="f3_p">O'ziniki, og'zi to'la. Petushokning uvildirig'i cho'kadi: otasi uni og'zi bilan tutib, pufakchali uyasiga olib boradi. Uyani ham o'zi quradi.</p>
             <p class="q-src"><span data-i18n="src">Manba:</span> <a href="https://animaldiversity.org/accounts/Betta_splendens/" target="_blank" rel="noopener" data-i18n="f3_src">Michigan universiteti</a></p>
             <button class="g-btn g-next" type="button" data-i18n="b_next">Keyingi baliq</button>
           </div>
@@ -531,9 +544,9 @@
       </article>
       <article class="q" data-key="tish" data-truth="truth" hidden>
         <div class="q-pic">
-          <img src="../../img/igra/tish.webp" width="828" height="920" alt="43 shamli tort oldida kumushrang baliqcha" loading="lazy" decoding="async" />
+          <img src="../../img/igra/tish.webp" width="828" height="920" alt="43 raqami shaklidagi shamlar qo'yilgan tort oldida kumushrang baliqcha" loading="lazy" decoding="async" />
           <video src="../../img/igra/tish.mp4" width="594" height="660" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-          <p class="q-say"><span data-i18n="s4_a">Men</span> <b data-i18n="s4_b">43 yoshdaman.</b></p>
+          <p class="q-say" tabindex="-1"><span data-i18n="s4_a">Men</span> <b data-i18n="s4_b">43 yoshdaman.</b></p>
         </div>
         <div class="q-panel">
           <div class="q-ask">
@@ -541,10 +554,10 @@
             <button class="g-btn g-true" type="button" data-a="truth" data-i18n="b_true">Rost</button>
           </div>
           <div class="q-res" hidden>
-            <p class="q-you"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Baliq sizni aldab ketdi</span></p>
+            <p class="q-you" tabindex="-1"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Topolmadingiz</span></p>
             <h2 class="q-ver" tabindex="-1" data-i18n="v_true">Rost gap</h2>
-            <p class="q-fact" data-i18n="f4_p">Tish ismli oltin baliqcha 43 yil yashagan, bu Ginnes rekordi. Yaxshi parvarishda oltin baliqlar odatda 10–15 yil yashaydi.</p>
-            <p class="q-src"><span data-i18n="src">Manba:</span> <a href="https://www.guinnessworldrecords.com/world-records/70745-oldest-goldfish-ever" target="_blank" rel="noopener" data-i18n="f4_src">Ginnes rekordlar kitobi; RSPCA</a></p>
+            <p class="q-fact" data-i18n="f4_p">Tish ismli oltin baliqcha 43 yil yashagan, bu Ginnes rekordi. Oltin baliqlar o'rtacha 10–15 yil yashaydi, ba'zi zotlari yaxshi parvarishda 30 yilgacha.</p>
+            <p class="q-src"><span data-i18n="src">Manba:</span> <a href="https://www.guinnessworldrecords.com/world-records/70745-oldest-goldfish-ever" target="_blank" rel="noopener" data-i18n="f4_src">Ginnes rekordlar kitobi</a>; <a href="https://kb.rspca.org.au/categories/companion-animals/fish/how-should-i-care-for-my-goldfish" target="_blank" rel="noopener" data-i18n="f4_src2">Avstraliya RSPCA</a></p>
             <button class="g-btn g-next" type="button" data-i18n="b_next">Keyingi baliq</button>
           </div>
         </div>
@@ -553,7 +566,7 @@
         <div class="q-pic">
           <img src="../../img/igra/pamyat.webp" width="828" height="920" alt="Oltin baliqcha sizga tik qarab turibdi" loading="lazy" decoding="async" />
           <video src="../../img/igra/pamyat.mp4" width="594" height="660" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-          <p class="q-say"><span data-i18n="s5_a">3 soniyadan keyin</span> <b data-i18n="s5_b">sizni unutaman.</b></p>
+          <p class="q-say" tabindex="-1"><span data-i18n="s5_a">3 soniyadan keyin</span> <b data-i18n="s5_b">sizni unutaman.</b></p>
         </div>
         <div class="q-panel">
           <div class="q-ask">
@@ -561,10 +574,10 @@
             <button class="g-btn g-true" type="button" data-a="truth" data-i18n="b_true">Rost</button>
           </div>
           <div class="q-res" hidden>
-            <p class="q-you"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Baliq sizni aldab ketdi</span></p>
+            <p class="q-you" tabindex="-1"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Topolmadingiz</span></p>
             <h2 class="q-ver" tabindex="-1" data-i18n="v_lie">Aldayapti!</h2>
             <p class="q-fact" data-i18n="f5_p">Tajribada oltin baliqlar yem uchun richag bosishni o'rgandi va buni kerakli soatda qildi. O'rganganini haftalab va oylab eslab qoladi.</p>
-            <p class="q-src"><span data-i18n="src">Manba:</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1334363/" target="_blank" rel="noopener" data-i18n="f5_src">Plymouth universiteti, 1994</a></p>
+            <p class="q-src"><span data-i18n="src">Manba:</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1334363/" target="_blank" rel="noopener" data-i18n="f5_src">Plymouth universiteti, 1994</a>; <a href="https://doi.org/10.1007/BF00214717" target="_blank" rel="noopener" data-i18n="f5_src2">Qiyosiy fiziologiya jurnali, 1993</a></p>
             <button class="g-btn g-next" type="button" data-i18n="b_next">Keyingi baliq</button>
           </div>
         </div>
@@ -573,7 +586,7 @@
         <div class="q-pic">
           <img src="../../img/igra/spirt.webp" width="828" height="920" alt="Qorong'i suvda oltin baliqcha bulutcha chiqaryapti" loading="lazy" decoding="async" />
           <video src="../../img/igra/spirt.mp4" width="594" height="660" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-          <p class="q-say"><span data-i18n="s6_a">Spirtmi?</span> <b data-i18n="s6_b">Men ichmaganman.</b></p>
+          <p class="q-say" tabindex="-1"><span data-i18n="s6_a">Spirtmi?</span> <b data-i18n="s6_b">Men ichmaganman.</b></p>
         </div>
         <div class="q-panel">
           <div class="q-ask">
@@ -581,9 +594,9 @@
             <button class="g-btn g-true" type="button" data-a="truth" data-i18n="b_true">Rost</button>
           </div>
           <div class="q-res" hidden>
-            <p class="q-you"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Baliq sizni aldab ketdi</span></p>
+            <p class="q-you" tabindex="-1"><span class="you-ok" data-i18n="you_ok">Topdingiz</span><span class="you-no" data-i18n="you_no">Topolmadingiz</span></p>
             <h2 class="q-ver" tabindex="-1" data-i18n="v_true">Rost gap</h2>
-            <p class="q-fact" data-i18n="f6_p">U spirtni o'zi hosil qiladi. Kislorodsiz oltin baliq sut kislotasini spirtga aylantirib, jabrasi orqali chiqaradi. Tovonbaliq muz ostida shunday qishlaydi.</p>
+            <p class="q-fact" data-i18n="f6_p">U spirtni o'zi hosil qiladi. Kislorod bo'lmaganda oltin baliq sut kislotasini spirtga aylantirib, jabrasi orqali chiqaradi. Tovonbaliq muz ostida shunday qishlaydi.</p>
             <p class="q-src"><span data-i18n="src">Manba:</span> <a href="https://news.liverpool.ac.uk/2017/08/11/how-goldfish-make-alcohol-to-survive-without-oxygen/" target="_blank" rel="noopener" data-i18n="f6_src">Liverpool universiteti, 2017</a></p>
             <button class="g-btn g-next" type="button" data-i18n="b_fin">Natijam</button>
           </div>
@@ -592,13 +605,13 @@
       <section class="fin" id="fin" hidden>
         <div class="q-pic">
           <img src="../../img/igra/pamyat.webp" width="828" height="920" alt="" loading="lazy" decoding="async" />
-          <p class="fin-num"><span id="score">0</span>&nbsp;/&nbsp;6</p>
+          <p class="fin-num" tabindex="-1"><span id="score">0</span>&nbsp;/&nbsp;6</p>
         </div>
         <div class="q-panel">
           <h2 tabindex="-1" data-min="0" data-i18n="r_low" hidden>Baliqlar sizni laqillatdi</h2>
           <h2 tabindex="-1" data-min="3" data-i18n="r_mid" hidden>Baliqlarga siz bilan oson emas</h2>
           <h2 tabindex="-1" data-min="5" data-i18n="r_top" hidden>Baliqlar sizni aldolmaydi</h2>
-          <p class="fin-ask" data-i18n="fin_ask">Sizning akvariumingizda-chi?</p>
+          <p class="fin-ask" data-i18n="fin_ask">Akvariumingizga nima kerak?</p>
           <ul class="ways">
             <li><a href="/uz/#mutnaya-voda" data-i18n="w_mut">Suv loyqa yoki yashil</a></li>
             <li><a href="/uz/#chistka" data-i18n="w_old">Anchadan beri tozalanmagan</a></li>
@@ -610,7 +623,7 @@
           </div>
           <div class="fin-more">
             <button class="lnk" type="button" id="again" data-i18n="again">Yana o'ynash</button>
-            <a class="lnk" href="/uz/akvarium/" data-i18n="more">Akvariumni qanday parvarish qilish</a>
+            <a class="lnk" href="/uz/akvarium/" data-i18n="more">Akvariumni qanday parvarish qilish kerak</a>
           </div>
         </div>
       </section>
@@ -645,27 +658,32 @@
     const $ = id => document.getElementById(id);
     const cards = [...document.querySelectorAll('.q')], dots = [...$('dots').children], fin = $('fin');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let at = 0, score = 0;
+    let at = 0, score = 0, moved = -1e3;
+    // Двойное нажатие: 400 мс после смены экрана касания не считаем — иначе второе попадает в кнопку, которая встала на то же место (вплоть до «Позвонить»)
+    document.querySelector('.game').addEventListener('click', e => { if (performance.now() - moved < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
     // Докуда доиграли — в отчёте Метрики «Параметры визитов»: igra → vopros-1 … rezultat
     const step = name => { if (window.YM_COUNTER_ID && typeof ym === 'function') ym(window.YM_COUNTER_ID, 'params', { igra: name }); };
     const paint = () => dots.forEach((d, i) => d.classList.toggle('now', i === at && !d.classList.contains('ok') && !d.classList.contains('no')));
 
     function show(n) {
+      moved = performance.now();
       cards.forEach((c, i) => { c.hidden = i !== n; if (i !== n) c.querySelector('video').pause(); });
       fin.hidden = n < cards.length; at = n; paint();
       const next = (cards[n + 1] || fin).querySelector('img'); next.loading = 'eager';
       if (n === cards.length) {
         $('score').textContent = score;
         const heads = [...fin.querySelectorAll('[data-min]')], hit = heads.filter(h => score >= +h.dataset.min).pop();
-        heads.forEach(h => { h.hidden = h !== hit; }); hit.focus({ preventScroll: true }); step(`rezultat-${score}`);
+        heads.forEach(h => { h.hidden = h !== hit; }); fin.querySelector('.fin-num').focus({ preventScroll: true }); step(`rezultat-${score}`);
       }
+      else if (document.activeElement !== document.body) cards[n].querySelector('.q-say').focus({ preventScroll: true });
       scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
     }
     function answer(card, a) {
+      moved = performance.now();
       const right = a === card.dataset.truth; score += right;
       card.classList.add('is-done', right ? 'ok' : 'no'); dots[at].classList.add(right ? 'ok' : 'no'); paint();
       card.querySelector('.q-ask').hidden = true; card.querySelector('.q-res').hidden = false;
-      card.querySelector('.q-ver').focus({ preventScroll: true }); step(`vopros-${at + 1}`);
+      card.querySelector('.q-you').focus({ preventScroll: true }); step(`vopros-${at + 1}`);
       if (calm) return;
       const v = card.querySelector('video'); v.muted = true;
       v.addEventListener('playing', () => v.classList.add('on'), { once: true });
@@ -691,6 +709,7 @@
     const hdrMenu = $('hdr-menu');
     hdrMenu.addEventListener('click', e => { if (e.target.closest('nav a')) hdrMenu.open = false; });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && hdrMenu.open) { hdrMenu.open = false; hdrMenu.querySelector('summary').focus(); } });
+    hdrMenu.addEventListener('focusout', e => { if (e.relatedTarget && !hdrMenu.contains(e.relatedTarget)) hdrMenu.open = false; });
     document.addEventListener('click', e => { if (hdrMenu.open && !hdrMenu.contains(e.target)) hdrMenu.open = false; });
   </script>
 </body>
